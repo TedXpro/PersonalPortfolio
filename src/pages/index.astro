@@ -1,0 +1,189 @@
+---
+import Base from "../layouts/Base.astro";
+import { getEntry } from "astro:content";
+import Contact from "../components/Contact.astro";
+import Product from "../components/Product.astro";
+import Niche from "../components/Niche.astro";
+import Replay from "../components/Replay.astro";
+import { role } from "../data/site.js";
+
+const pick = (ids) => Promise.all(ids.map((id) => getEntry("projects", id)));
+const doors = await pick(["bank-complaints", "birrwise", "survival-drone", "bookstore"]);
+const more = await pick(["paper-assistant", "service-agent", "hawir"]);
+const stories = [
+  ["surge", "Thirteen thousand complaints"],
+  ["routing", "Sending each one to the right team"],
+  ["search", "Finding the right tender"],
+  ["arena", "A drone that teaches itself"],
+];
+---
+
+<Base
+  home
+  tone="slab"
+  description="Software engineer in Madrid building backends and applied AI, with the results measured and the misses included."
+>
+  <section class="hero" id="top">
+    <div class="stage">
+      <canvas class="marble" aria-hidden="true"></canvas>
+      <div class="frame"></div>
+      <h1><span>Yohannes</span> <span>Woldeyes</span></h1>
+      <div class="sill">
+        <p class="role">{role}</p>
+        <ul>
+          <li><a href="/work/bank-complaints/"><b>82%</b> <span>of bank complaints sent to the right team</span></a></li>
+          <li><a href="/work/birrwise/"><b>Live</b> <span>BirrWise, my own finance product</span></a></li>
+          <li><a href="/work/survival-drone/"><b>0</b> <span>wall crashes by a drone that taught itself</span></a></li>
+        </ul>
+        <p class="cue">Scroll to split the stone <i aria-hidden="true"></i></p>
+      </div>
+      <div class="statement">
+        <h2 class="card-title">I build AI and show how often it's right</h2>
+        <p class="lead">I write backends and AI systems, test them on data they have never seen, and publish the results with the misses included.</p>
+        <ul class="niches">
+          {doors.map((d) => <Niche project={d} tone="white" wait />)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="stories" id="work" data-section="work" aria-label="Selected work">
+    <figure>
+      <canvas role="img" aria-label="Gold leaf on a marble wall"></canvas>
+      <ol class="progress" aria-label="Stories">
+        {stories.map(([id, label]) => <li><a href={`#story-${id}`} aria-label={label}><i></i></a></li>)}
+      </ol>
+      <figcaption></figcaption>
+    </figure>
+    <div class="texts">
+      <article id="story-surge" data-scene="surge" data-caption="Each flake is 200 complaints, week by week through 2025" data-alt="Gold leaf stacked into a bar for each week of 2025. One week in January towers over the rest.">
+        <h2 class="story-title" style="view-transition-name: p-bank-complaints">Thirteen thousand complaints in one week</h2>
+        <p class="lead">Most weeks, this sample of US bank complaints holds about 800. One week in January 2025 holds 13,548.</p>
+        <p>I wrote all the code for a system that reads 60,000 complaints, raises an alarm when a problem surges, and explains what went wrong. It raised 17 alarms over the year, and each one traced back to a dated event or a campaign of copied letters.</p>
+        <p class="quiet">One target missed: its summaries name the right company 76% of the time, and the goal was 80%.</p>
+        <p><a class="link" href="/work/bank-complaints/">How it works</a></p>
+      </article>
+
+      <article id="story-routing" data-scene="routing" data-caption="300 complaints held back for testing. Gold ones reached the right team" data-alt="Three hundred flakes. Gold ones, sorted correctly, form a block. Dull ones fall below it.">
+        <h2 class="story-title">Sending each one to the right team</h2>
+        <p class="lead">Choose who does the sorting, and watch how many complaints end up where they belong.</p>
+        <fieldset class="sorter">
+          <legend>Who sorts them?</legend>
+          <div class="options">
+            <label><input type="radio" name="sorter" value="201" /><span>Keyword rules</span></label>
+            <label><input type="radio" name="sorter" value="220" /><span>GPT-4o-mini</span></label>
+            <label><input type="radio" name="sorter" value="234" checked /><span>My model</span></label>
+          </div>
+        </fieldset>
+        <p class="score lead" role="status"><b>234</b> of 300 reach the right team</p>
+        <p>On the full test of 8,722 complaints, my model gets 82% right and keyword rules get 72%.</p>
+      </article>
+
+      <article id="story-search" data-scene="search" data-caption="The first 50 search results. Gold ones matched" data-alt="Fifty large flakes, thirty-nine of them gold, above a field of small dull ones.">
+        <h2 class="story-title" style="view-transition-name: p-tender-search">Finding the right tender among 15,952</h2>
+        <p class="lead">This search engine learns the language of EU procurement notices, so it matches meaning rather than exact words.</p>
+        <p>For a cloud migration search, 39 of the first 50 results matched. Picking at random gives about two.</p>
+        <p class="quiet">It's weaker on data protection, where 13 of the first 50 matched.</p>
+        <p><a class="link" href="/work/tender-search/">How it works</a></p>
+      </article>
+
+      <article id="story-arena" data-scene="arena" data-caption="The drone, the mines it avoids and the gold it collects" data-alt="A drone in a square room, sensing walls and mines along thirty-two rays of gold dots.">
+        <h2 class="story-title" style="view-transition-name: p-survival-drone">A drone that teaches itself to survive</h2>
+        <p class="lead">It starts out knowing nothing, senses the room along 32 rays, and learns to avoid mines while collecting gold.</p>
+        <p>Over 100 rooms it had never seen, it collected 10.6 pieces a run and never hit a wall. A bot I wrote by hand collected 7.9.</p>
+        <p><a class="link" href="/work/survival-drone/">How it learned</a></p>
+      </article>
+    </div>
+  </section>
+
+  <Product />
+
+  <section class="bookshop" data-section="work">
+    <div class="words">
+      <h2 class="story-title" style="view-transition-name: p-bookstore">A bookshop run from the command line</h2>
+      <p class="lead">A shop's spreadsheet is never clean. This tool fixes what it can, explains what it can't, and takes the whole import back with one word.</p>
+      <p>I was tech lead in a group of five. It has 538 tests, and stopping it halfway through a save never damages the data.</p>
+      <p><a class="link" href="/work/bookstore/">How it's built</a></p>
+    </div>
+    <Replay />
+  </section>
+
+  <section class="index" data-section="work">
+    <h2 class="card-title">More work</h2>
+    <ul class="niches">
+      {more.map((m) => <Niche project={m} />)}
+    </ul>
+    <p class="after"><a class="link" href="/work/">See all the work</a></p>
+  </section>
+
+  <section class="about" id="about" data-section="about">
+    <div class="arch"><img src="/img/yohannes.webp" width="460" height="460" alt="Yohannes Woldeyes in a suit and tie, in front of a stone wall" loading="lazy" /></div>
+    <div class="words">
+      <h2 class="card-title">About me</h2>
+      <p class="lead">I'm a software engineer from Ethiopia, now in Madrid for a master's in computer science and business technology at IE University.</p>
+      <p>I like the part of the job where you find out whether something really works. Before the master's I spent a year at Tent Softlab in Valencia, building products that companies run their day on.</p>
+      <p>I speak English and Amharic, I'm learning Spanish, and I'm usually in the middle of a chess game.</p>
+    </div>
+  </section>
+
+  <section class="record" data-section="about">
+    <div>
+      <h2 class="card-title">Experience</h2>
+      <dl>
+        <div>
+          <dt>Tent Softlab, software engineer</dt>
+          <dd class="quiet">Valencia, August 2025 to August 2026</dd>
+          <dd>
+            <ul class="points">
+              <li>Led the backend architecture of <a class="link" href="/work/tent-workspace/">Tent Workspace</a>, a multi-tenant product with real-time fleet tracking, dynamic-rate time logging and recurring Stripe billing.</li>
+              <li>Led the launch of a brand partnerships platform with milestone-based Stripe escrow payments and KYC identity checks.</li>
+              <li>Deployed AI workflows and live voice agents with ElevenLabs, LLM APIs and n8n, and built assistants for Teams and Outlook.</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>International Livestock Research Institute, infrastructure engineer</dt>
+          <dd class="quiet">Addis Ababa, June to September 2024</dd>
+          <dd>Set up switches and routing with the network team, automated workstation setup and trained staff.</dd>
+        </div>
+      </dl>
+    </div>
+    <div>
+      <h2 class="card-title">Education</h2>
+      <dl>
+        <div>
+          <dt>IE University, Master in Computer Science and Business Technology</dt>
+          <dd class="quiet">Madrid, expected July 2027</dd>
+          <dd>GPA 10.00/10.00, ranked top 5%. Fellowship and Academic Excellence Scholarship.</dd>
+        </div>
+        <div>
+          <dt>Addis Ababa University, Bachelor of Science in Computer Science</dt>
+          <dd class="quiet">Addis Ababa, graduated June 2025</dd>
+          <dd>GPA 3.85/4.00, ranked top 5% of the graduating class. Awarded with Great Distinction.</dd>
+        </div>
+        <div>
+          <dt>Machine Learning Specialization</dt>
+          <dd class="quiet">Stanford Online and DeepLearning.AI, 2026</dd>
+        </div>
+        <div>
+          <dt>Technical mentorship</dt>
+          <dd>Mentored 20+ undergraduate peers in algorithms, OOP principles and full-stack development.</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="tools">
+      <h2 class="card-title">What I work with</h2>
+      <dl>
+        <div><dt>Backend</dt><dd>.NET, Go, Python, Node.js, Java, SQL, PostgreSQL, MongoDB, Docker</dd></div>
+        <div><dt>AI and data</dt><dd>PyTorch, scikit-learn, Transformers, Spark, FAISS, RAG and model evaluation, n8n</dd></div>
+        <div><dt>Web</dt><dd>React, Next.js, TypeScript, Tailwind CSS, Supabase</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <Contact />
+</Base>
+
+<script>
+  import "../scripts/home.js";
+</script>

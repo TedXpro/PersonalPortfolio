@@ -1,0 +1,13 @@
+export const name = "Yohannes Woldeyes";
+export const role = "Software engineer, applied AI";
+export const email = "johannes.woldeyes@gmail.com";
+export const resume = "/Yohannes_Woldeyes_Resume.pdf";
+export const profiles = [
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/yohannes-woldeyes/" },
+  { label: "GitHub", url: "https://github.com/TedXpro" },
+  { label: "Kaggle", url: "https://www.kaggle.com/yohanneswoldeyes" },
+];
+export const groups = [
+  { id: "ai", title: "AI and data" },
+  { id: "products", title: "Products and tools" },
+];

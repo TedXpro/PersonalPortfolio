@@ -1,0 +1,17 @@
+---
+// A project in an arched niche: gold leaf that gathers into its picture, or its screen on the plinth.
+const { project, tone = "black", wide = false, wait = false, proof } = Astro.props;
+const { title, scene, image } = project.data;
+---
+
+<li class:list={["niche", tone, { wide }]}>
+  <div class="bay">
+    {image ? <span class="shot" style={`--shot: url(${image.src})`}></span> : <canvas data-leaf={scene} data-wait={wait ? "" : undefined} aria-hidden="true"></canvas>}
+  </div>
+  <h3 style={wait ? undefined : `view-transition-name: p-${project.id}`}><a href={`/work/${project.id}/`}>{title}</a></h3>
+  <p class="proof">{proof ?? project.data.proof}</p>
+</li>
+
+<script>
+  import "../scripts/niche.js";
+</script>

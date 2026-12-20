@@ -9,6 +9,14 @@ lerna-debug.log*
 
 node_modules
 
+# Build output
+dist
+.astro
+
+# Kept on this computer only
+.claude/
+prototypes/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

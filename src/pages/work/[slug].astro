@@ -1,0 +1,91 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Bars from "../../components/Bars.astro";
+import Blueprint from "../../components/Blueprint.astro";
+import Replay from "../../components/Replay.astro";
+import { groups } from "../../data/site.js";
+
+export async function getStaticPaths() {
+  const rank = (p) => groups.findIndex((g) => g.id === p.data.group) * 100 + p.data.order;
+  const projects = (await getCollection("projects")).sort((a, b) => rank(a) - rank(b));
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { title, summary, when, part, built, links, image, compare, replay, blueprint, tests, causes } = project.data;
+const [main, ...others] = links;
+const { Content } = await render(project);
+---
+
+<Base title={title} current="work" description={summary}>
+  <article>
+    <header class:list={["project-top", image ? "photo" : "wall"]} style={image && `--shot: url(${image.src})`}>
+      <div class:list={["words", { plaque: image }]}>
+        <a class="link" href="/work/">All work</a>
+        <h1 style={`view-transition-name: p-${project.id}`}>{title}</h1>
+        <p class="lead">{summary}</p>
+      </div>
+      {image && <span class="shot" role="img" aria-label={image.alt}></span>}
+      {compare && <div class="plaque"><Bars {...compare} /></div>}
+    </header>
+
+    <div class="project-body">
+      <div class="facts">
+        <dl>
+          <div><dt>My part</dt><dd>{part}</dd></div>
+          <div><dt>When</dt><dd>{when}</dd></div>
+          <div><dt>Built with</dt><dd>{built.join(", ")}</dd></div>
+        </dl>
+        <a class="button" href={main.url}>{main.label}</a>
+        {others.length > 0 && <ul class="others">{others.map((l) => <li><a class="link" href={l.url}>{l.label}</a></li>)}</ul>}
+      </div>
+      <div class="prose"><Content /></div>
+    </div>
+
+    {(blueprint || tests || causes) && (
+      <div class="deep">
+        {replay && <div class="deep-replay"><h2>Watch it run</h2><Replay /></div>}
+        {blueprint && <Blueprint {...blueprint} />}
+        {tests && (
+          <section class="tests">
+            <h2>What was tested</h2>
+            <p class="quiet">{tests.note}</p>
+            <div class="scroll" tabindex="0" role="region" aria-label="Test results">
+              <table>
+                <thead><tr><th scope="col">Part</th><th scope="col">Tested on</th><th scope="col">Compared with</th><th scope="col">Result</th></tr></thead>
+                <tbody>{tests.rows.map((r) => <tr><th scope="row">{r.part}</th><td data-label="Tested on">{r.on}</td><td data-label="Compared with">{r.against}</td><td data-label="Result" class="proof">{r.result}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </section>
+        )}
+        {causes && (
+          <section class="causes">
+            <h2>Why it falls short, and the next fix</h2>
+            <ul>{causes.map((c) => <li><h3>{c.title}</h3><div><p><b>Why.</b> {c.why}</p><p><b>Next fix.</b> {c.fix}</p></div></li>)}</ul>
+          </section>
+        )}
+      </div>
+    )}
+  </article>
+
+  <a class="next" href={`/work/${next.id}/`}>
+    <span class="words">
+      <span class="quiet">Next project</span>
+      <b style={`view-transition-name: p-${next.id}`}>{next.data.title}</b>
+      <span class="lead">{next.data.summary}</span>
+      <span class="proof">{next.data.proof}</span>
+    </span>
+    <span class="bay">
+      {next.data.image ? <span class="shot" style={`--shot: url(${next.data.image.src})`}></span> : <canvas data-leaf={next.data.scene} aria-hidden="true"></canvas>}
+    </span>
+  </a>
+</Base>
+
+<script>
+  import "../../scripts/wall.js";
+  import "../../scripts/niche.js";
+</script>

@@ -1,0 +1,133 @@
+---
+// BirrWise on its plinth, then three of its ideas side by side. Each one plays by itself once, and can be tried.
+const fields = [["Shop", "Bole Fresh Supermarket"], ["Date", "24 August 2026"], ["VAT", "135 birr"], ["Total", "1,035 birr"]];
+---
+
+<section class="product" data-section="work" aria-labelledby="product-title">
+  <div class="scene">
+    <div class="plaque panel">
+      <h2 class="story-title" id="product-title" style="view-transition-name: p-birrwise">BirrWise</h2>
+      <p class="lead">My own product, live today: personal finance for people who earn and spend in more than one currency.</p>
+      <p class="actions"><a class="button" href="/work/birrwise/">See how it's built</a> <a class="link" href="https://www.birrwise.com/">Visit BirrWise</a></p>
+    </div>
+    <span class="shot" role="img" aria-label="The BirrWise home page in a gold frame, standing on a marble plinth in window light" style="--shot: url(/img/plinth-birrwise.webp)"></span>
+  </div>
+
+  <ul class="ideas">
+    <li class="ledger">
+      <h3>A balance nobody can overwrite</h3>
+      <div class="demo">
+        <p class="balance"><span>Cash</span> <b>12,400 birr</b></p>
+        <p class="log">Nothing recorded yet.</p>
+        <div class="moves">
+          <button type="button" data-move="overwrite">Overwrite it</button>
+          <button type="button" data-move="add">Spend 180</button>
+        </div>
+      </div>
+      <p>Money only moves through a checked database function, and every change is written down.</p>
+    </li>
+
+    <li class="reader">
+      <h3>A photo that becomes an entry</h3>
+      <div class="demo">
+        <div class="paper" aria-hidden="true">
+          <b>Bole Fresh Supermarket</b>
+          <span>2026-08-24</span>
+          <i style="--w: 92%"></i><i style="--w: 78%"></i><i style="--w: 86%"></i>
+          <span>VAT 15% <em>135</em></span>
+          <span>Total <em>1,035</em></span>
+        </div>
+        <dl>{fields.map(([k, v], i) => <div style={`--i: ${i}`}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+      <p>It reads receipts and bank messages, in Amharic and Latin script.</p>
+    </li>
+
+    <li class="forecast">
+      <h3>How long your savings will last</h3>
+      <div class="demo">
+        <label for="spend">Spending each month <b><output for="spend">38,000</output> birr</b></label>
+        <input id="spend" type="range" min="20000" max="90000" step="1000" value="38000" />
+        <div class="months" aria-hidden="true">{Array.from({ length: 24 }, () => <i />)}</div>
+        <p>450,000 birr lasts <b class="lasts">11.8 months</b></p>
+      </div>
+      <p>Drag the slider to see what a cheaper month buys you.</p>
+    </li>
+  </ul>
+  <p class="quiet small">The figures here are samples.</p>
+</section>
+
+<script>
+  import { still } from "../scripts/light.js";
+
+  const root = document.querySelector(".product") as HTMLElement;
+  const $ = (s: string) => root.querySelector(s) as HTMLElement;
+  let touched = false;
+
+  // Ledger: entries go through, overwriting doesn't.
+  let cash = 12400, entries = 0;
+  const log = $(".log");
+  function move(kind: string) {
+    log.classList.toggle("refused", kind === "overwrite");
+    if (kind === "overwrite") return void (log.textContent = "Refused. A balance only changes when an entry is added.");
+    if (cash < 180) return void (log.textContent = "Refused. There isn't enough cash for that entry.");
+    cash -= 180;
+    entries += 1;
+    const time = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date());
+    $(".balance b").textContent = `${cash.toLocaleString("en-GB")} birr`;
+    log.textContent = `Entry ${entries} recorded at ${time}: coffee, 180 birr.`;
+  }
+  $(".moves").addEventListener("click", (e) => {
+    const kind = (e.target as HTMLElement).closest<HTMLElement>("[data-move]")?.dataset.move;
+    if (!kind) return;
+    touched = true;
+    log.setAttribute("role", "status");
+    move(kind);
+  });
+
+  // Receipt: reads once when it is reached, and again when someone returns to it.
+  const reader = $(".reader");
+  const read = () => { reader.classList.remove("read"); reader.getBoundingClientRect(); reader.classList.add("read"); };
+  reader.addEventListener("pointerenter", (e) => (e as PointerEvent).pointerType === "mouse" && !still.matches && read());
+
+  // Forecast: savings divided by monthly spending.
+  const spend = $("#spend") as HTMLInputElement;
+  const months = [...root.querySelectorAll<HTMLElement>(".months i")];
+  function forecast() {
+    const amount = Number(spend.value), lasts = 450000 / amount;
+    $(".forecast output").textContent = amount.toLocaleString("en-GB");
+    $(".lasts").textContent = `${lasts.toFixed(1)} months`;
+    months.forEach((m, i) => m.style.setProperty("--full", String(Math.max(0, Math.min(1, lasts - i)))));
+    spend.setAttribute("aria-valuetext", `${amount.toLocaleString("en-GB")} birr a month, savings last ${lasts.toFixed(1)} months`);
+  }
+  let gliding = 0, taken = false;
+  const take = () => { taken = true; cancelAnimationFrame(gliding); };
+  spend.addEventListener("input", () => { take(); forecast(); });
+  spend.addEventListener("pointerdown", take);
+  function glide() {
+    if (taken) return;
+    const from = 72000, to = 25000, start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(Math.max((now - start) / 2600, 0), 1), eased = t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
+      spend.value = String(from + (to - from) * eased);
+      forecast();
+      if (t < 1 && !taken) gliding = requestAnimationFrame(step);
+    };
+    gliding = requestAnimationFrame(step);
+  }
+  forecast();
+
+  // Each idea shows itself once, when it comes into view.
+  const shows: [string, () => void][] = [
+    [".ledger", () => {
+      setTimeout(() => touched || move("overwrite"), 700);
+      setTimeout(() => touched || move("add"), 3000);
+    }],
+    [".reader", read],
+    [".forecast", glide],
+  ];
+  if (still.matches) reader.classList.add("read");
+  else
+    shows.forEach(([name, show]) =>
+      new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); show(); } }, { threshold: 0.6 }).observe($(name))
+    );
+</script>

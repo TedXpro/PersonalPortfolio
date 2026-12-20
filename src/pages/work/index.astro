@@ -1,0 +1,34 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Contact from "../../components/Contact.astro";
+import Niche from "../../components/Niche.astro";
+import { groups } from "../../data/site.js";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Work" current="work" description="Projects by Yohannes Woldeyes: applied AI, live products and tools, each with what was built, how well it works and where it falls short.">
+  <section class="work-top wall">
+    <div class="plaque">
+      <h1>Work</h1>
+      <p class="lead">Live products, and projects whose code you can read. Each page says what I built, how well it works and where it falls short.</p>
+    </div>
+  </section>
+
+  {groups.map((g) => (
+    <section class="group" aria-labelledby={`group-${g.id}`}>
+      <h2 class="card-title" id={`group-${g.id}`}>{g.title}</h2>
+      <ul class:list={["niches", g.id]}>
+        {projects.filter((p) => p.data.group === g.id).map((p, i) => <Niche project={p} wide={g.id === "ai" && i === 0} />)}
+      </ul>
+    </section>
+  ))}
+
+  <Contact />
+</Base>
+
+<script>
+  import "../../scripts/contact.js";
+  import "../../scripts/wall.js";
+</script>

@@ -1,0 +1,39 @@
+---
+// A replay of two real commands. The text is the tool's own output, shortened with "..." as in its README.
+const lines = [
+  ["cmd", "uv run bookstore import data/messy_shop.csv"],
+  ["head", "Cleaning report for data/messy_shop.csv"],
+  ["", "Read 14 rows: 7 to add, 5 rejected, 2 duplicates removed."],
+  ["", "Fixed 6 of the rows to add: Kind (4), Acquired on (3), Author (2), ..."],
+  ["", "Rejected:"],
+  ["bad", "  line 9: Publisher is empty: type at least one character."],
+  ["bad", '  line 10: Price "gratis" is not a number: type an amount in euros greater than 0, for example 12.50.'],
+  ["", "Duplicates removed:"],
+  ["", "  line 7: Dune is already in the shop as #1"],
+  ["good", "Imported 7 books from data/messy_shop.csv: #37 to #43. Type undo to take them out again."],
+  ["cmd later", "uv run bookstore undo"],
+  ["good", 'Undid "Imported 7 books from data/messy_shop.csv": the shop has 36 books.'],
+];
+// The undo waits a moment, so there is time to read the report first.
+const beat = (i) => (i < 10 ? i : i === 10 ? 26 : 32);
+---
+
+<div class="replay">
+  <div class="screen">
+    <pre tabindex="0" aria-label="A messy file is imported, then the import is undone">{lines.map(([kind, text], i) => (<span class={kind} style={`--n: ${beat(i)}`}>{text}</span>))}</pre>
+  </div>
+  <button type="button" class="again">Run it again</button>
+</div>
+
+<script>
+  import { still } from "../scripts/light.js";
+
+  document.querySelectorAll(".replay").forEach((root) => {
+    const screen = root.querySelector("pre")!;
+    const run = () => { screen.classList.remove("printed"); screen.getBoundingClientRect(); screen.classList.add("printed"); };
+    root.querySelector(".again")!.addEventListener("click", run);
+    if (still.matches) return;
+    root.classList.add("live");
+    new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); run(); } }, { threshold: 0.4 }).observe(root);
+  });
+</script>

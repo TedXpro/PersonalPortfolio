@@ -1,0 +1,70 @@
+---
+const { title, stages, flows } = Astro.props;
+const cols = Math.max(...stages.map((s) => s.col));
+const rows = Math.max(...stages.map((s) => s.row));
+const at = Object.fromEntries(stages.map((s) => [s.id, s]));
+// Boxes fill 80% of a cell's width and 62% of its height. Lines join their edges.
+const line = ([from, to]) => {
+  const a = at[from], b = at[to], x = (s) => (s.col - 0.5) * 100, y = (s) => (s.row - 0.5) * 100;
+  if (a.col === b.col) return `M${x(a)} ${y(a) + Math.sign(b.row - a.row) * 31}V${y(b) - Math.sign(b.row - a.row) * 31}`;
+  const start = x(a) + 40, end = x(b) - 40;
+  return `M${start} ${y(a)}H${end - 10}V${y(b)}H${end}`;
+};
+---
+
+<section class="blueprint" aria-labelledby="blueprint-title">
+  <h2 id="blueprint-title">{title}</h2>
+  <p class="quiet">Follow the gold, or choose any step.</p>
+  <div class="drawing" style={`--cols: ${cols}; --rows: ${rows}`}>
+    <svg viewBox={`0 0 ${cols * 100} ${rows * 100}`} preserveAspectRatio="none" aria-hidden="true">
+      {flows.map((f) => <path d={line(f)} data-from={f[0]} data-to={f[1]} vector-effect="non-scaling-stroke" />)}
+    </svg>
+    {stages.map((s, i) => (
+      <button type="button" class:list={[s.kind]} style={`grid-area: ${s.row} / ${s.col}`} data-stage={s.id} aria-pressed={i === 0 ? "true" : "false"} aria-controls="blueprint-note">{s.name}</button>
+    ))}
+  </div>
+  <div class="note" id="blueprint-note">
+    {stages.map((s, i) => (
+      <div data-note={s.id} class:list={{ on: i === 0 }}>
+        <h3>{s.name}</h3>
+        <p>{s.detail}</p>
+        {s.tech && <p class="tech">{s.tech}</p>}
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { still } from "../scripts/light.js";
+
+  document.querySelectorAll(".blueprint").forEach((root) => {
+    root.classList.add("live");
+    const stages = [...root.querySelectorAll<HTMLElement>("[data-stage]")];
+    const show = (id: string) => {
+      stages.forEach((s) => (s.ariaPressed = String(s.dataset.stage === id)));
+      root.querySelectorAll<HTMLElement>("[data-note]").forEach((n) => n.classList.toggle("on", n.dataset.note === id));
+      root.querySelectorAll<SVGPathElement>("path").forEach((p) => p.classList.toggle("on", p.dataset.from === id || p.dataset.to === id));
+    };
+    let tour = 0, taken = false, at = 0;
+    const take = () => { taken = true; clearInterval(tour); };
+    stages.forEach((s) => s.addEventListener("click", () => {
+      take();
+      root.querySelector(".note")!.setAttribute("aria-live", "polite");
+      show(s.dataset.stage!);
+    }));
+    show(stages[0].dataset.stage!);
+
+    // Walks through the steps once by itself. It stops for good as soon as someone takes over.
+    if (still.matches) return;
+    root.addEventListener("pointerdown", take);
+    root.addEventListener("focusin", take);
+    new IntersectionObserver(([e]) => {
+      clearInterval(tour);
+      if (!e.isIntersecting || taken || at >= stages.length - 1) return;
+      tour = window.setInterval(() => {
+        show(stages[++at].dataset.stage!);
+        if (at >= stages.length - 1) clearInterval(tour);
+      }, 3200);
+    }, { threshold: 0.6 }).observe(root.querySelector(".drawing")!);
+  });
+</script>

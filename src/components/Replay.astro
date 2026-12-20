@@ -19,10 +19,13 @@ const beat = (i) => (i < 10 ? i : i === 10 ? 26 : 32);
 ---
 
 <div class="replay">
+  <div class="replay-bar">
+    <span class="replay-title">bookstore · cli</span>
+    <button type="button" class="again">Run again</button>
+  </div>
   <div class="screen">
     <pre tabindex="0" aria-label="A messy file is imported, then the import is undone">{lines.map(([kind, text], i) => (<span class={kind} style={`--n: ${beat(i)}`}>{text}</span>))}</pre>
   </div>
-  <button type="button" class="again">Run it again</button>
 </div>
 
 <script>

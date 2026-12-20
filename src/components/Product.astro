@@ -8,13 +8,19 @@ const fields = [["Shop", "Bole Fresh Supermarket"], ["Date", "24 August 2026"], 
     <div class="plaque panel">
       <h2 class="story-title" id="product-title" style="view-transition-name: p-birrwise">BirrWise</h2>
       <p class="lead">My own product, live today: personal finance for people who earn and spend in more than one currency.</p>
-      <p class="actions"><a class="button" href="/work/birrwise/">See how it's built</a> <a class="link" href="https://www.birrwise.com/">Visit BirrWise</a></p>
+      <p class="actions"><a class="button" href="/work/birrwise/">See how it's built</a> <a class="link" href="https://www.birrwise.com/" target="_blank" rel="noopener noreferrer">Visit BirrWise</a></p>
     </div>
     <span class="shot" role="img" aria-label="The BirrWise home page in a gold frame, standing on a marble plinth in window light" style="--shot: url(/img/plinth-birrwise.webp)"></span>
   </div>
 
+  <div class="idea-tabs options" role="tablist" aria-label="BirrWise interactive demos">
+    <button type="button" role="tab" id="tab-ledger" aria-selected="true" aria-controls="panel-ledger" data-tab="0"><span>Ledger</span></button>
+    <button type="button" role="tab" id="tab-receipt" aria-selected="false" aria-controls="panel-receipt" data-tab="1"><span>Receipt scan</span></button>
+    <button type="button" role="tab" id="tab-runway" aria-selected="false" aria-controls="panel-runway" data-tab="2"><span>Runway</span></button>
+  </div>
+
   <ul class="ideas">
-    <li class="ledger">
+    <li id="panel-ledger" class="ledger active" data-tab="0">
       <h3>A balance nobody can overwrite</h3>
       <div class="demo">
         <p class="balance"><span>Cash</span> <b>12,400 birr</b></p>
@@ -27,7 +33,7 @@ const fields = [["Shop", "Bole Fresh Supermarket"], ["Date", "24 August 2026"], 
       <p>Money only moves through a checked database function, and every change is written down.</p>
     </li>
 
-    <li class="reader">
+    <li id="panel-receipt" class="reader" data-tab="1">
       <h3>A photo that becomes an entry</h3>
       <div class="demo">
         <div class="paper" aria-hidden="true">
@@ -42,7 +48,7 @@ const fields = [["Shop", "Bole Fresh Supermarket"], ["Date", "24 August 2026"], 
       <p>It reads receipts and bank messages, in Amharic and Latin script.</p>
     </li>
 
-    <li class="forecast">
+    <li id="panel-runway" class="forecast" data-tab="2">
       <h3>How long your savings will last</h3>
       <div class="demo">
         <label for="spend">Spending each month <b><output for="spend">38,000</output> birr</b></label>
@@ -58,6 +64,7 @@ const fields = [["Shop", "Bole Fresh Supermarket"], ["Date", "24 August 2026"], 
 
 <script>
   import { still } from "../scripts/light.js";
+  import { pick } from "../scripts/pick.js";
 
   const root = document.querySelector(".product") as HTMLElement;
   const $ = (s: string) => root.querySelector(s) as HTMLElement;
@@ -130,4 +137,25 @@ const fields = [["Shop", "Bole Fresh Supermarket"], ["Date", "24 August 2026"], 
     shows.forEach(([name, show]) =>
       new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); show(); } }, { threshold: 0.6 }).observe($(name))
     );
+
+  // Mobile/tablet single-stage tabs with sliding gold inlay.
+  const tabsBox = root.querySelector(".idea-tabs") as HTMLElement | null;
+  if (tabsBox) {
+    const tabBtns = [...tabsBox.querySelectorAll<HTMLButtonElement>("[role='tab']")];
+    const panels = [...root.querySelectorAll<HTMLElement>(".ideas > li")];
+    const slideTab = pick(tabsBox, () => tabsBox.querySelector<HTMLElement>('[aria-selected="true"]'));
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = btn.dataset.tab;
+        tabBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        panels.forEach((p) => p.classList.toggle("active", p.dataset.tab === idx));
+        slideTab();
+        if (idx === "1") read();
+        if (idx === "2") {
+          forecast();
+          if (!still.matches && !taken) glide();
+        }
+      });
+    });
+  }
 </script>

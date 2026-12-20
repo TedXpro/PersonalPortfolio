@@ -2,13 +2,11 @@ import { createSlab } from "./slab.js";
 import { createLeaf } from "./leaf.js";
 import { pointer, lightTarget, whileVisible, follow, clamp, smooth, still } from "./light.js";
 import "./contact.js";
-import { openNiches } from "./niche.js";
 import { pick } from "./pick.js";
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const small = matchMedia("(max-width: 860px)");
-const header = $(".site");
 
 // How far a tall section has scrolled past, from 0 to 1.
 const through = (el) => {
@@ -54,16 +52,34 @@ async function opening() {
     stage.style.setProperty("--show", smooth(0.3, 0.5, p));
     sill.inert = p > 0.1;
     statement.inert = p < 0.4;
+    const nextSurface = p > 0.28 ? "dark" : "slab";
+    if (hero.dataset.surface !== nextSurface) {
+      hero.dataset.surface = nextSurface;
+      window.__syncHeaderTone?.();
+    }
     if (p > 0.36 && !stage.classList.contains("open")) {
       stage.classList.add("open");
-      openNiches(statement);
     }
   });
 }
 opening().catch((error) => {
   console.warn("Showing still marble instead:", error.message);
   document.documentElement.classList.add("no-gl");
-  openNiches($(".statement"));
+  const hero = $(".hero"), stmt = $(".statement");
+  hero.dataset.surface = "slab";
+  const syncFallback = () => {
+    const r = stmt.getBoundingClientRect();
+    const headerEl = $(".site");
+    const probeY = headerEl.getBoundingClientRect().top + headerEl.offsetHeight / 2;
+    const next = r.top <= probeY && r.bottom >= probeY ? "dark" : "slab";
+    if (hero.dataset.surface !== next) {
+      hero.dataset.surface = next;
+      window.__syncHeaderTone?.();
+    }
+  };
+  addEventListener("scroll", syncFallback, { passive: true });
+  addEventListener("resize", syncFallback);
+  syncFallback();
 });
 
 /* Stories */
@@ -87,7 +103,7 @@ function watchStories() {
     caption.textContent = target.dataset.caption;
     leafCanvas.setAttribute("aria-label", target.dataset.alt);
     leaf.show(target.dataset.scene, chosen());
-  }), { rootMargin: small.matches ? "-74% 0px -26% 0px" : "-50% 0px -50% 0px" });
+  }), { rootMargin: small.matches ? "-54% 0px -46% 0px" : "-50% 0px -50% 0px" });
   $$("[data-scene]").forEach((s) => seen.observe(s));
 }
 small.addEventListener("change", watchStories);
@@ -98,12 +114,10 @@ const tales = $$(".stories article"), segments = $$(".progress a");
 let queued = false;
 function onScroll() {
   queued = false;
-  const hero = $(".hero"), p = through(hero), inHero = hero.getBoundingClientRect().bottom > 68;
-  header.dataset.tone = !inHero ? "page" : document.documentElement.classList.contains("gl") && p > 0.3 ? "dark" : "slab";
   const s = through(stories);
   stories.style.setProperty("--through", s);
   leaf.setLight(s * 1.4 + pointer.x * 0.5);
-  const line = innerHeight * (small.matches ? 0.74 : 0.5);
+  const line = innerHeight * (small.matches ? 0.52 : 0.5);
   tales.forEach((t, i) => {
     const r = t.getBoundingClientRect(), read = clamp((line - r.top) / r.height);
     segments[i].style.setProperty("--read", read.toFixed(3));

@@ -4,10 +4,10 @@ import "@fontsource-variable/cormorant-garamond";
 import "@fontsource-variable/plus-jakarta-sans";
 import "../styles/site.css";
 import Header from "../components/Header.astro";
-import { name, role, email, profiles } from "../data/site.js";
+import { name, role, profiles } from "../data/site.js";
 
 const { title, description, tone = "page", current, image = "/og-image.jpg", home = false } = Astro.props;
-const fullTitle = home ? `${name}, ${role.toLowerCase().replace("ai", "AI")}` : `${title}, ${name}`;
+const fullTitle = home ? `${name} — ${role}` : `${title} — ${name}`;
 const url = new URL(Astro.url.pathname, Astro.site);
 const person = {
   "@context": "https://schema.org",
@@ -17,7 +17,6 @@ const person = {
     name,
     url: Astro.site,
     jobTitle: role,
-    email: `mailto:${email}`,
     address: { "@type": "PostalAddress", addressLocality: "Madrid", addressCountry: "ES" },
     sameAs: profiles.map((p) => p.url),
   },

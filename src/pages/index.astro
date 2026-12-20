@@ -8,7 +8,6 @@ import Replay from "../components/Replay.astro";
 import { role } from "../data/site.js";
 
 const pick = (ids) => Promise.all(ids.map((id) => getEntry("projects", id)));
-const doors = await pick(["bank-complaints", "birrwise", "survival-drone", "bookstore"]);
 const more = await pick(["paper-assistant", "service-agent", "hawir"]);
 const stories = [
   ["surge", "Thirteen thousand complaints"],
@@ -23,26 +22,26 @@ const stories = [
   tone="slab"
   description="Software engineer in Madrid building backends and applied AI, with the results measured and the misses included."
 >
-  <section class="hero" id="top">
+  <section class="hero" id="top" data-surface="slab">
     <div class="stage">
       <canvas class="marble" aria-hidden="true"></canvas>
-      <div class="frame"></div>
       <h1><span>Yohannes</span> <span>Woldeyes</span></h1>
       <div class="sill">
         <p class="role">{role}</p>
-        <ul>
-          <li><a href="/work/bank-complaints/"><b>82%</b> <span>of bank complaints sent to the right team</span></a></li>
-          <li><a href="/work/birrwise/"><b>Live</b> <span>BirrWise, my own finance product</span></a></li>
-          <li><a href="/work/survival-drone/"><b>0</b> <span>wall crashes by a drone that taught itself</span></a></li>
-        </ul>
-        <p class="cue">Scroll to split the stone <i aria-hidden="true"></i></p>
       </div>
       <div class="statement">
         <h2 class="card-title">I build AI and show how often it's right</h2>
         <p class="lead">I write backends and AI systems, test them on data they have never seen, and publish the results with the misses included.</p>
-        <ul class="niches">
-          {doors.map((d) => <Niche project={d} tone="white" wait />)}
+        <ul class="pillars" aria-label="Highlights">
+          <li><b>1+ yr</b><span>Production .NET, Go, Stripe &amp; AI systems at Tent Softlab</span></li>
+          <li><b>Top 5%</b><span>MSc CS &amp; Business Tech at IE Madrid · BSc CS (3.85, Very Great Distinction)</span></li>
+          <li><b>690+</b><span>LeetCode solved (75 Hard, 365-day streak) · 20+ peers mentored</span></li>
+          <li><b>Live</b><span>Founder &amp; sole engineer of BirrWise multi-currency fintech</span></li>
         </ul>
+        <p class="hero-actions">
+          <a class="button" href="#work">Selected work</a>
+          <a class="hero-link" href="/work/">All 9 projects</a>
+        </p>
       </div>
     </div>
   </section>
@@ -126,7 +125,7 @@ const stories = [
     </div>
   </section>
 
-  <section class="record" data-section="about">
+  <section class="record" id="record" data-section="experience">
     <div>
       <h2 class="card-title">Experience</h2>
       <dl>
@@ -154,12 +153,12 @@ const stories = [
         <div>
           <dt>IE University, Master in Computer Science and Business Technology</dt>
           <dd class="quiet">Madrid, expected July 2027</dd>
-          <dd>GPA 10.00/10.00, ranked top 5%. Fellowship and Academic Excellence Scholarship.</dd>
+          <dd>Fellowship and Academic Excellence Scholarship. Focus in AI &amp; Machine Learning, Cloud Computing, Data Architecture, and Cyber Security.</dd>
         </div>
         <div>
           <dt>Addis Ababa University, Bachelor of Science in Computer Science</dt>
           <dd class="quiet">Addis Ababa, graduated June 2025</dd>
-          <dd>GPA 3.85/4.00, ranked top 5% of the graduating class. Awarded with Great Distinction.</dd>
+          <dd>GPA 3.85/4.00, ranked top 5% of the graduating class. Awarded With Very Great Distinction.</dd>
         </div>
         <div>
           <dt>Machine Learning Specialization</dt>
@@ -168,6 +167,10 @@ const stories = [
         <div>
           <dt>Technical mentorship</dt>
           <dd>Mentored 20+ undergraduate peers in algorithms, OOP principles and full-stack development.</dd>
+        </div>
+        <div class="cp">
+          <dt>Competitive programming</dt>
+          <dd>Solved 690+ LeetCode problems (390+ Medium, 75 Hard) with a 365-day streak.</dd>
         </div>
       </dl>
     </div>

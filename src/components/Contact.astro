@@ -1,15 +1,35 @@
 ---
-import { email, profiles } from "../data/site.js";
+import { name, emailCode, resume, profiles } from "../data/site.js";
 ---
 
-<section class="contact" id="contact" data-section="contact">
+<section class="contact" id="contact" data-section="contact" data-surface="dark">
   <canvas class="marble" aria-hidden="true"></canvas>
-  <div class="words">
-    <h2 class="card-title">Let's talk</h2>
-    <p class="lead">I'm open to internships and part-time work during my master's, full-time roles, and freelance projects.</p>
-    <a class="button" href={`mailto:${email}`}>{email}</a>
-    <ul>
-      {profiles.map((p) => <li><a href={p.url}>{p.label}</a></li>)}
-    </ul>
+  <div class="contact-inner">
+    <div class="contact-stage">
+      <div class="contact-lead">
+        <p class="eyebrow">Madrid · Open to new opportunities</p>
+        <h2 class="card-title">Let's talk</h2>
+        <p class="lead">Open to software engineering, applied AI, machine learning, and systems roles — full-time, consulting, or building ambitious products together.</p>
+      </div>
+      <div class="contact-direct">
+        <p class="contact-label">Reach out</p>
+        <p class="contact-note">Start a conversation directly, copy my address privately, or review my resume.</p>
+        <div class="contact-actions">
+          <button type="button" class="button send-email" data-code={emailCode}>Send an email</button>
+          <button type="button" class="copy-email" data-code={emailCode} aria-live="polite">Copy email</button>
+          <a class="hero-link" href={resume} target="_blank" rel="noopener noreferrer">View Resume (PDF)</a>
+        </div>
+        <p class="contact-alt"><button type="button" class="mail-app-btn" data-code={emailCode}>Prefer your desktop mail app?</button></p>
+      </div>
+    </div>
+    <footer class="contact-foot">
+      <p class="contact-meta">{name} · Madrid, Spain</p>
+      <ul class="contact-links">
+        {profiles.map((p) => (
+          <li><a href={p.url} target="_blank" rel="noopener noreferrer">{p.label} <span aria-hidden="true">↗</span></a></li>
+        ))}
+      </ul>
+      <a class="to-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
   </div>
 </section>

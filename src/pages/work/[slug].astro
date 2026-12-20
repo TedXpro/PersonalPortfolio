@@ -40,8 +40,8 @@ const { Content } = await render(project);
           <div><dt>When</dt><dd>{when}</dd></div>
           <div><dt>Built with</dt><dd>{built.join(", ")}</dd></div>
         </dl>
-        <a class="button" href={main.url}>{main.label}</a>
-        {others.length > 0 && <ul class="others">{others.map((l) => <li><a class="link" href={l.url}>{l.label}</a></li>)}</ul>}
+        <a class="button" href={main.url} target="_blank" rel="noopener noreferrer">{main.label}</a>
+        {others.length > 0 && <ul class="others">{others.map((l) => <li><a class="link" href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a></li>)}</ul>}
       </div>
       <div class="prose"><Content /></div>
     </div>

@@ -20,7 +20,7 @@ const line = ([from, to]) => {
       {flows.map((f) => <path d={line(f)} data-from={f[0]} data-to={f[1]} vector-effect="non-scaling-stroke" />)}
     </svg>
     {stages.map((s, i) => (
-      <button type="button" class:list={[s.kind]} style={`grid-area: ${s.row} / ${s.col}`} data-stage={s.id} aria-pressed={i === 0 ? "true" : "false"} aria-controls="blueprint-note">{s.name}</button>
+      <button type="button" class:list={[s.kind]} style={`grid-area: ${s.row} / ${s.col}`} data-stage={s.id} aria-pressed={i === 0 ? "true" : "false"} aria-controls="blueprint-note"><span class="step-num" aria-hidden="true">0{i + 1}</span><span>{s.name}</span></button>
     ))}
   </div>
   <div class="note" id="blueprint-note">

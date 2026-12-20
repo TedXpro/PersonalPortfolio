@@ -133,6 +133,30 @@ def seal(size=(384, 480), dark=False, weight=1.0, rim_width=8, fill=0.72):
     return Image.fromarray((np.dstack([img, area]) * 255).astype(np.uint8), "RGBA").resize(final, Image.LANCZOS)
 
 
+def transparent_glyph(px, weight=1.0, fill=0.84, light=(-0.5, -0.62, 0.6)):
+    """Sculpted metallic gold J on a 100% transparent RGBA background."""
+    n = max(px * 4, 256) if px < 128 else 1024
+    m = mask((n, n), int(n * fill), (n / 2, n / 2), weight)
+    depth = gaussian_filter(distance_transform_edt(m > 0.5), n / 180)
+    z = gaussian_filter(np.sqrt(np.clip(depth / (n * 0.048), 0, 1)), n / 130) * n * 0.06
+    gy, gx = np.gradient(z)
+    nrm = np.dstack([-gx, -gy, np.ones_like(z)])
+    nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
+    l = np.array(light) / np.linalg.norm(light)
+    r = 2 * nrm[..., 2:3] * nrm - np.array([0, 0, 1.0])
+    y, x = np.mgrid[0:n, 0:n] / n
+    band = 0.5 + 0.5 * np.sin(r[..., 0] * 3.1 - r[..., 1] * 3.8 + (x * 0.9 + y * 1.5) * 5.2 + 0.6)
+    t = np.clip(0.14 + 0.50 * np.clip((nrm * l).sum(2), 0, 1) + 0.34 * band, 0, 1)[..., None]
+    low, mid, high = hexa("#78551f"), hexa("#cfa652"), hexa("#f7e5b4")
+    gold = np.where(t < 0.56, low + (mid - low) * t / 0.56, mid + (high - mid) * (t - 0.56) / 0.44)
+    gold += (np.clip((r * l).sum(2), 0, 1) ** 22)[..., None] * 0.42
+    # Subtle bronze edge contour so the transparent gold J reads cleanly on both light and dark tabs.
+    rim = np.clip((m - np.clip(depth / max(n * 0.012, 1.0), 0, 1)) * 1.35, 0, 1)[..., None]
+    gold = np.clip(gold * (1 - rim * 0.36) + hexa("#5e4115") * rim * 0.36, 0, 1)
+    rgba = np.dstack([gold, np.clip(m, 0, 1)])
+    return Image.fromarray((rgba * 255).astype(np.uint8), "RGBA").resize((px, px), Image.LANCZOS)
+
+
 def tile(px, dark=True, weight=1.0, border=True, fill=0.72):
     n = 1024
     base = stone("black", (700, 900, 1180, 1380), (n, n)) if dark else stone("slab", (420, 330, 900, 810), (n, n))

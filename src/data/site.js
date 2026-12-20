@@ -1,6 +1,6 @@
 export const name = "Yohannes Woldeyes";
-export const role = "Software engineer, applied AI";
-export const email = "johannes.woldeyes@gmail.com";
+export const role = "Software Engineer · Applied AI & ML";
+export const emailCode = "am9oYW5uZXMud29sZGV5ZXNAZ21haWwuY29t";
 export const resume = "/Yohannes_Woldeyes_Resume.pdf";
 export const profiles = [
   { label: "LinkedIn", url: "https://www.linkedin.com/in/yohannes-woldeyes/" },

@@ -1,0 +1,29 @@
+---
+import { name, resume } from "../data/site.js";
+
+const { tone, current } = Astro.props;
+const links = [
+  { id: "work", label: "Work", href: "/work/" },
+  { id: "about", label: "About", href: "/#about" },
+  { id: "contact", label: "Contact", href: "/#contact" },
+];
+---
+
+<header class="site" data-tone={tone}>
+  <a class="mark" href="/" aria-label={`${name}, home`}>
+    <i class="seal" aria-hidden="true">
+      <img src="/img/seal-white.webp" width="40" height="50" alt="" />
+      <img src="/img/seal-black.webp" width="40" height="50" alt="" />
+    </i>
+    <span>{name}</span>
+  </a>
+  <nav aria-label="Main">
+    {links.map((l) => <a href={l.href} data-link={l.id} aria-current={l.id === current ? "page" : undefined}>{l.label}</a>)}
+    <i class="marker" aria-hidden="true"></i>
+  </nav>
+  <a class="resume" href={resume}>Resume</a>
+</header>
+
+<script>
+  import "../scripts/header.js";
+</script>

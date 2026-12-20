@@ -1,0 +1,15 @@
+---
+import { email, profiles } from "../data/site.js";
+---
+
+<section class="contact" id="contact" data-section="contact">
+  <canvas class="marble" aria-hidden="true"></canvas>
+  <div class="words">
+    <h2 class="card-title">Let's talk</h2>
+    <p class="lead">I'm open to internships and part-time work during my master's, full-time roles, and freelance projects.</p>
+    <a class="button" href={`mailto:${email}`}>{email}</a>
+    <ul>
+      {profiles.map((p) => <li><a href={p.url}>{p.label}</a></li>)}
+    </ul>
+  </div>
+</section>

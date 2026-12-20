@@ -1,0 +1,33 @@
+---
+const { title, note, max, unit, rows } = Astro.props;
+---
+
+<figure class="bars">
+  <figcaption>{title}</figcaption>
+  <dl>
+    {rows.map((r, i) => (
+      <div class:list={{ mine: r.mine }}>
+        <dt>{r.label}</dt>
+        <dd>
+          <b>{r.value}{unit}</b>
+          <i style={`--v:${r.value / max}; --i:${i}`} aria-hidden="true"></i>
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <p class="quiet">{note}</p>
+</figure>
+
+<script>
+  // Bars that start off screen wait, then fill once when they are reached.
+  const seen = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return e.target.classList.add("waiting");
+        seen.unobserve(e.target);
+        requestAnimationFrame(() => e.target.classList.remove("waiting"));
+      }),
+    { threshold: 0.35 }
+  );
+  document.querySelectorAll(".bars").forEach((b) => seen.observe(b));
+</script>

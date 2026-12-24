@@ -529,6 +529,10 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
 .prose ol li { padding-left: 6px; }
 .prose ol li::marker { color: var(--bronze-text); font: 600 1.15em var(--story); }
 .prose li + li { margin-top: 0.8em; }
+.prose code { font: 500 0.88em/1.5 ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace; padding: 2px 6px; border-radius: 4px; background: var(--stone); overflow-wrap: anywhere; }
+.prose pre { margin-top: 1.1em; padding: 18px 22px; overflow-x: auto; border-radius: 8px; background: #121214; color: #ddd8cd; }
+.prose pre code { padding: 0; background: none; font-size: 15px; line-height: 1.8; overflow-wrap: normal; }
+.prose pre + p { margin-top: 1.1em; }
 /* The in-depth half: an architecture drawing, the tests, and what to fix next. */
 .deep { display: grid; gap: clamp(72px, 8vw, 130px); padding: clamp(64px, 8vw, 130px) var(--edge); border-top: 1px solid var(--gold); background: linear-gradient(rgb(234 229 220 / 0.45), rgb(234 229 220 / 0.45)); }
 .deep > * { min-width: 0; }

@@ -35,6 +35,7 @@
 .play-top h1 svg { height: 0.72em; width: auto; overflow: visible; }
 .play-top .lead { max-width: 66ch; }
 .play .leaf { width: 132px; height: 148px; }
+.ui { scroll-margin-top: calc(var(--bar) + 20px); }
 .needs { margin-bottom: 14px; }
 
 /* Choosing, language, run */
@@ -55,7 +56,10 @@
 /* The program and its output */
 .tablet { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border: 1px solid var(--gold); border-radius: 9px; overflow: hidden; background: var(--surface); color: var(--text); box-shadow: 0 18px 50px rgb(60 44 16 / 0.13); }
 .pane-bar { display: flex; align-items: center; gap: 6px 18px; min-height: 48px; padding: 4px 16px; border-bottom: 1px solid var(--rim); background: var(--raise); font-size: 15px; }
-.pane-bar h2 { font: 600 15px/1.3 var(--sans); }
+.panes { display: flex; align-self: stretch; margin: -4px 0 -4px -16px; }
+.panes button { padding: 4px 18px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--soft); font: 600 15px/1.3 var(--sans); }
+.panes [aria-selected="true"] { border-bottom-color: var(--lit); background: var(--surface); color: var(--text); }
+.panes button:focus-visible { outline-offset: -4px; }
 .file { font: 600 14px/1.3 var(--code); }
 .verdict { color: var(--soft); margin-right: auto; }
 .verdict.bad { color: var(--wrong); font-weight: 600; }
@@ -102,13 +106,15 @@
 .keys { color: var(--soft); font-size: 14px; line-height: 1.5; }
 .whole { flex: none; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.25em; }
 
-.out { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; }
+.out { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; }
+.results[hidden], .guide[hidden], .onward[hidden] { display: none !important; }
 .results { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 16px 18px 18px; min-width: 0; }
 .printout { margin: 0; max-height: 356px; overflow: auto; font: 400 14.5px/24px var(--code); white-space: pre-wrap; overflow-wrap: anywhere; scrollbar-width: thin; scrollbar-color: var(--accent) var(--raise); }
 .printout:empty, .cards:empty { display: none; }
 .printout .typed { color: var(--accent); font-weight: 700; }
 .remark { color: var(--soft); font-size: 15.5px; line-height: 1.55; }
 .remark:empty { display: none; }
+.onward { align-self: flex-start; text-align: left; margin-left: -6px; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.25em; }
 .ask { display: flex; gap: 8px; }
 .ask[hidden] { display: none; }
 .ask input { flex: 1; min-width: 0; min-height: 46px; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 6px; background: var(--raise); color: var(--text); font: 400 16px/1.4 var(--code); }
@@ -123,6 +129,21 @@
 .cited code { font: inherit; white-space: pre-wrap; }
 .cited .wrong { display: inline-grid; vertical-align: top; }
 .cited .wrong small { position: static; white-space: normal; max-width: 24ch; }
+
+/* Commands to try. The list scrolls in its own box, so it never makes the editor taller. */
+.guide { position: absolute; inset: 49px 0 0; overflow: auto; overscroll-behavior-x: contain; padding: 14px 0 20px; scrollbar-width: thin; scrollbar-color: var(--accent) var(--raise); }
+.guide:focus-visible { outline-offset: -3px; }
+.how { padding: 0 18px 4px; color: var(--soft); font-size: 15px; line-height: 1.5; }
+.guide h3 { padding: 16px 18px 6px; font: 600 21px/1.2 "Cormorant Garamond Variable", "Noto Serif Ethiopic Variable", Garamond, serif; }
+.guide ul { list-style: none; margin: 0; padding: 0; }
+.guide li button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1px 16px; width: 100%; min-height: 58px; padding: 8px 18px 9px 14px; border: 0; border-left: 4px solid transparent; border-top: 1px solid var(--rim); background: none; color: var(--text); text-align: left; }
+.guide .does { font: 500 15px/1.4 var(--sans); }
+.guide code { grid-row: 2; font: 400 14px/1.5 var(--code); overflow-wrap: anywhere; }
+.guide li b { grid-area: 1 / 2 / 3 / 3; padding: 5px 14px; border: 1px solid var(--accent); border-radius: 6px; color: var(--accent); font: 600 14px/1.4 var(--sans); }
+.guide [aria-current] { border-left-color: var(--lit); background: var(--lit-bg); }
+.guide [aria-current] b { color: var(--lit-text); border-color: var(--lit-text); }
+.reading { display: grid; gap: 8px; padding: 4px 18px 0 !important; }
+.play .reading .link { color: var(--text); }
 
 /* The line being followed */
 .follow { display: grid; grid-template-columns: 48px minmax(0, auto) 48px; justify-content: center; align-items: center; width: fit-content; max-width: 100%; margin: 30px auto 0; border: 1px solid var(--gold); border-radius: 9px; background: var(--lit-bg); color: var(--text); overflow: hidden; }
@@ -203,6 +224,8 @@
 @media (hover: hover) and (pointer: fine) {
   .open:hover span { text-decoration-color: var(--gold); }
   .row[data-line]:not(.lit):hover, .nums li:hover { background: var(--raise); }
+  .guide li button:hover { background: var(--raise); } .guide li button:hover b { background: var(--accent); color: var(--surface); }
+  .panes button:hover { color: var(--text); }
   .plain:hover span, .reset:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.25em; }
   .follow button:not(:disabled):hover, .count:hover { background: var(--gold); color: var(--charcoal); }
   .tongues button:not([aria-pressed="true"]):hover { background: var(--stone); }
@@ -231,6 +254,8 @@
   .ruler, .typing pre, .typing textarea { font-size: 16px; }
   .colors span, .keys { display: none; } .foot { justify-content: center; } .foot:has(.whole[hidden]) { display: none; } .whole { min-height: 44px; } .colors { min-width: 44px; min-height: 44px; justify-content: center; }
   .pane-bar { flex-wrap: wrap; padding: 4px 12px; } .printout { max-height: 300px; }
+  .panes { margin-left: -12px; } .panes button { min-height: 48px; }
+  .guide { position: static; max-height: 440px; }
   .follow { position: sticky; top: calc(var(--bar) - 2px); z-index: 5; width: 100%; grid-template-columns: 48px minmax(0, 1fr) 48px; margin-top: 22px; box-shadow: 0 8px 22px rgb(60 44 16 / 0.18); }
   .follow p { min-width: 0; }
   .pins { grid-template-columns: minmax(0, 1fr) !important; gap: 16px; padding-left: 26px; }

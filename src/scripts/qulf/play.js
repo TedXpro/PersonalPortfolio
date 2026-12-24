@@ -1,11 +1,12 @@
-// The playground: the program, its output, and the lock of five phases that follows one line of it.
+// The playground: the program, its output, the commands to try, and the lock of five phases that follows one line.
+import { COMMANDS, GROUPS, GUIDES } from "./commands.js";
 import { createEditor } from "./editor.js";
-import { LABELS, PHASES, START } from "./labels.js";
+import { EXAMPLES, LABELS, PHASES, START } from "./labels.js";
 import { createLock } from "./lock.js";
-import { esc, mistakeCard, rowsOf, whyNot } from "./phases.js";
+import { esc, mistakeCard, rowsOf, Source, whyNot } from "./phases.js";
 
 const files = import.meta.glob("/node_modules/qulf/examples/*/*.qulf", { query: "?raw", import: "default", eager: true });
-const original = (lang, name) => files[`/node_modules/qulf/examples/${lang}/${name}.qulf`].trimEnd();
+const original = (lang, name) => COMMANDS[name]?.code[lang] ?? files[`/node_modules/qulf/examples/${lang}/${name}.qulf`].trimEnd();
 const keep = (store, key, value) => { try { value === undefined ? store.removeItem(key) : store.setItem(key, value); } catch {} };
 const kept = (store, key) => { try { return store.getItem(key); } catch { return null; } };
 
@@ -13,6 +14,7 @@ const root = document.querySelector("[data-play]");
 const $ = (s) => root.querySelector(s);
 const ui = $(".ui"), go = $(".go"), reset = $(".reset"), choose = $("select"), colors = $(".colors"), verdict = $(".verdict");
 const out = $(".out"), cards = $(".cards"), log = $(".printout"), note = $(".remark"), clock = $(".clock"), ask = $(".ask"), answer = $(".ask input");
+const tabs = [...root.querySelectorAll("[role=tab]")], guide = $(".guide"), onward = $(".onward"), order = Object.keys(COMMANDS);
 
 let lang = "en", name = "students", line = START.students, t = LABELS.en;
 let result, rows, compiler, compileId = 0, typing = 0;
@@ -121,8 +123,9 @@ function explain(text) {
   if (n) { editor.setFailed(n); follow(n, "failed"); }
 }
 function start() {
+  turnTo("output");
   runner ??= newRunner();
-  if (typing) compile();
+  if (typing || !compiler) compile();
   log.textContent = trouble = note.textContent = "";
   editor.setFailed(0);
   running = true;
@@ -163,10 +166,10 @@ function open() {
   stop("");
   clearTimeout(typing);
   result = rows = undefined;
-  line = START[name];
+  line = START[name] ?? COMMANDS[name].line ?? 1;
   editor.setText(kept(sessionStorage, place()) ?? original(lang, name));
   reset.hidden = !isChanged();
-  choose.value = name;
+  point();
   $(".file").textContent = `${name}.qulf`;
   log.textContent = "";
   cards.textContent = cards.dataset.html = "";
@@ -197,10 +200,57 @@ function label() {
   root.querySelectorAll("[data-tongue]").forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.tongue === lang)));
   go.textContent = running ? t.stop : t.run;
   paint(root.dataset.colors);
+  for (const g of GROUPS) $(`[data-group="${g.id}"]`).textContent = g[lang];
+  root.querySelectorAll("[data-guide]").forEach((el) => (el.textContent = GUIDES[el.dataset.guide][lang]));
+  root.querySelectorAll("[data-command]").forEach((el) => {
+    const c = COMMANDS[el.dataset.command], shown = new Source(c.show[lang]);
+    el.querySelector(".does").textContent = c[lang];
+    el.querySelector("code").innerHTML = shown.paint(0, shown.text.length);
+  });
   editor.setLabels(t);
   lock.setLabels(t);
 }
 root.querySelectorAll("[data-tongue]").forEach((el) => el.addEventListener("click", () => speak(el.dataset.tongue)));
+
+// ---- commands to try. Each is a program like the examples, so what a visitor changed in the last one is kept.
+function turnTo(id) {
+  for (const tab of tabs) {
+    const on = tab.id === `qulf-tab-${id}`;
+    tab.setAttribute("aria-selected", String(on));
+    tab.tabIndex = on ? 0 : -1;
+    $(`#${tab.getAttribute("aria-controls")}`).hidden = !on;
+  }
+}
+/** Shows which program is open: in the list of programs, in the guide, and as the next command to try. */
+function point() {
+  choose.querySelector("[data-extra]")?.remove();
+  if (COMMANDS[name]) choose.insertAdjacentHTML("afterbegin", `<option value="${name}" data-extra>${esc(COMMANDS[name][lang])}</option>`);
+  choose.value = name;
+  root.querySelectorAll("[data-command]").forEach((el) => (el.dataset.command === name ? el.setAttribute("aria-current", "true") : el.removeAttribute("aria-current")));
+  const next = COMMANDS[order[order.indexOf(name) + 1]];
+  onward.hidden = !COMMANDS[name] || !next;
+  if (!onward.hidden) { onward.dataset.to = next.id; onward.textContent = t.onward(next[lang]); }
+}
+function tryOut(id) { name = id; open(); start(); }
+guide.addEventListener("click", (e) => { const el = e.target.closest("[data-command]"); if (el) { tryOut(el.dataset.command); if (ask.hidden) tabs[0].focus({ preventScroll: true }); } });
+onward.addEventListener("click", () => tryOut(onward.dataset.to));
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => turnTo(tab.id.slice(9)));
+  tab.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const other = tabs[1 - i];
+    turnTo(other.id.slice(9));
+    other.focus();
+  });
+});
+/** A link such as /work/qulf/#together opens that program and runs it. */
+function fromLink() {
+  const id = location.hash.slice(1);
+  if (!COMMANDS[id] && !EXAMPLES.includes(id)) return;
+  ui.scrollIntoView();
+  tryOut(id);
+}
+addEventListener("hashchange", fromLink);
 
 // ---- light and dark
 function paint(to) {
@@ -213,6 +263,7 @@ colors.addEventListener("click", () => { const to = root.dataset.colors === "lig
 root.classList.add("ready");
 label();
 open();
+fromLink();
 // The compiler loads when someone comes near.
 new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); compile(); } }, { rootMargin: "500px" }).observe(ui);
 addEventListener("pagehide", () => stop(t.stoppedRun));

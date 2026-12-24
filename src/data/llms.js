@@ -1,6 +1,7 @@
 // The site as plain text for AI assistants, following https://llmstxt.org. Built from the same files as the pages,
 // so a new project appears here by itself.
 import { getCollection } from "astro:content";
+import { GROUPS } from "../scripts/qulf/commands.js";
 import { groups, name, profiles, resume, role } from "./site.js";
 
 export async function llms(site, full) {
@@ -21,6 +22,8 @@ export async function llms(site, full) {
     data.compare && [`${data.compare.title}. ${data.compare.note}`, ...data.compare.rows.map((r) => `- ${r.label}: ${r.value}${data.compare.unit}`)].join("\n"),
     // The page's own headings move down, to sit under the project's title.
     body.trim().replace(/^## /gm, "#### "),
+    data.playground && ["#### What you can write in it", "", ...GROUPS.flatMap((g) => g.commands.map((c) => `${c.en}. Try it at ${at(`/work/${id}/#${c.id}`)}\n\n\`\`\`python\n${c.code.en}\n\`\`\`\n`))].join("\n").trimEnd(),
+    data.blueprint && [`#### ${data.blueprint.title}`, "", ...data.blueprint.stages.map((s) => `- ${s.name}: ${s.detail}${s.tech ? ` (${s.tech})` : ""}`)].join("\n"),
     data.tests && ["#### What was tested", "", data.tests.note, "", ...data.tests.rows.map((r) => `- ${r.part}, tested on ${r.on}, compared with ${r.against}: ${r.result}`)].join("\n"),
     data.causes && ["#### Why it falls short, and the next fix", "", ...data.causes.map((c) => `- ${c.title}. ${c.why} Next fix: ${c.fix}`)].join("\n"),
   ].filter(Boolean).join("\n\n");

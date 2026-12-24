@@ -4,7 +4,7 @@ summary: Reads 60,000 bank complaints, sends each one to the right team, raises 
 group: ai
 order: 1
 when: Autumn 2026
-part: I wrote all the code
+part: I wrote all the code, from cleaning the complaints to the agent that explains a surge.
 built: [Python, Word2Vec, scikit-learn, FAISS, LDA, Qwen3-4B, RAGAs]
 scene: surge
 proof: 78% sorted correctly, against 73% for GPT-4o-mini

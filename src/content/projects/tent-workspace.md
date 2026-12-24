@@ -5,6 +5,7 @@ group: products
 order: 2
 when: August 2025 to August 2026
 part: Led the backend
+shared: true
 built: [.NET, Razor Pages, SQL Server, Stripe]
 proof: Live product, backend lead
 links:

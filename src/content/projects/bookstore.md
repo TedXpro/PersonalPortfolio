@@ -5,6 +5,7 @@ group: products
 order: 4
 when: December 2026
 part: Tech lead, in a group of five
+shared: true
 built: [Python, argparse, pytest, GitHub Actions]
 scene: shelf
 proof: 538 tests

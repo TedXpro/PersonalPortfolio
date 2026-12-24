@@ -4,7 +4,9 @@ import Base from "../../layouts/Base.astro";
 import Bars from "../../components/Bars.astro";
 import Blueprint from "../../components/Blueprint.astro";
 import Replay from "../../components/Replay.astro";
-import { groups } from "../../data/site.js";
+import Playground from "../../components/Playground.astro";
+import playgroundStyles from "../../styles/playground.css?url";
+import { groups, name } from "../../data/site.js";
 
 export async function getStaticPaths() {
   const rank = (p) => groups.findIndex((g) => g.id === p.data.group) * 100 + p.data.order;
@@ -16,14 +18,36 @@ export async function getStaticPaths() {
 }
 
 const { project, next } = Astro.props;
-const { title, summary, when, part, built, links, image, compare, replay, blueprint, tests, causes } = project.data;
+const { title, summary, when, part, shared, built, links, image, compare, replay, playground, blueprint, tests, causes } = project.data;
 const [main, ...others] = links;
 const { Content } = await render(project);
+
+// The same facts as on the page, for search engines and AI.
+const at = (path) => new URL(path, Astro.site).href;
+const code = links.find((l) => l.url.startsWith("https://github.com/"))?.url;
+const data = [
+  {
+    "@type": code ? "SoftwareSourceCode" : "CreativeWork",
+    "@id": at(`/work/${project.id}/#project`),
+    name: title,
+    description: summary,
+    url: at(`/work/${project.id}/`),
+    [shared ? "contributor" : "creator"]: { "@type": "Person", "@id": at("/#person"), name, url: at("/") },
+    keywords: built.join(", "),
+    ...(code && { codeRepository: code }),
+    sameAs: links.map((l) => l.url),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [["Home", "/"], ["Work", "/work/"], [title, `/work/${project.id}/`]].map(([label, path], i) => ({ "@type": "ListItem", position: i + 1, name: label, item: at(path) })),
+  },
+];
 ---
 
-<Base title={title} current="work" description={summary}>
+<Base title={title} current="work" description={summary} data={data}>
+  {playground && <link slot="head" rel="stylesheet" href={playgroundStyles} />}
   <article>
-    <header class:list={["project-top", image ? "photo" : "wall"]} style={image && `--shot: url(${image.src})`}>
+    {playground ? <Playground project={project} /> : <header class:list={["project-top", image ? "photo" : "wall"]} style={image && `--shot: url(${image.src})`}>
       <div class:list={["words", { plaque: image }]}>
         <a class="link" href="/work/">All work</a>
         <h1 style={`view-transition-name: p-${project.id}`}>{title}</h1>
@@ -31,7 +55,7 @@ const { Content } = await render(project);
       </div>
       {image && <span class="shot" role="img" aria-label={image.alt}></span>}
       {compare && <div class="plaque"><Bars {...compare} /></div>}
-    </header>
+    </header>}
 
     <div class="project-body">
       <div class="facts">

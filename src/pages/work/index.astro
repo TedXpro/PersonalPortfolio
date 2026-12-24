@@ -3,12 +3,23 @@ import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Contact from "../../components/Contact.astro";
 import Niche from "../../components/Niche.astro";
-import { groups } from "../../data/site.js";
+import { groups, name } from "../../data/site.js";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const at = (path) => new URL(path, Astro.site).href;
+const shown = groups.flatMap((g) => projects.filter((p) => p.data.group === g.id));
+const data = [
+  {
+    "@type": "CollectionPage",
+    name: `Work by ${name}`,
+    url: at("/work/"),
+    about: { "@type": "Person", "@id": at("/#person"), name, url: at("/") },
+    mainEntity: { "@type": "ItemList", itemListElement: shown.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.data.title, url: at(`/work/${p.id}/`) })) },
+  },
+];
 ---
 
-<Base title="Work" current="work" description="Projects by Yohannes Woldeyes: applied AI, live products and tools, each with what was built, how well it works and where it falls short.">
+<Base title="Work" current="work" data={data} description="Projects by Yohannes Woldeyes: applied AI, live products and tools, each with what was built, how well it works and where it falls short.">
   <section class="work-top wall">
     <div class="plaque">
       <h1>Work</h1>
@@ -19,8 +30,8 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
   {groups.map((g) => (
     <section class="group" aria-labelledby={`group-${g.id}`}>
       <h2 class="card-title" id={`group-${g.id}`}>{g.title}</h2>
-      <ul class:list={["niches", g.id]}>
-        {projects.filter((p) => p.data.group === g.id).map((p, i) => <Niche project={p} wide={g.id === "ai" && i === 0} />)}
+      <ul class="niches">
+        {projects.filter((p) => p.data.group === g.id).map((p, i) => <Niche project={p} wide={p.data.playground || (g.id === "ai" && i === 0)} />)}
       </ul>
     </section>
   ))}

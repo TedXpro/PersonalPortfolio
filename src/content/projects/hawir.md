@@ -5,6 +5,7 @@ group: products
 order: 3
 when: November 2024 to September 2025
 part: Go backend, in a team of four
+shared: true
 built: [Go, Gin, MongoDB, React, Google Maps API, Chapa Payments, JWT]
 proof: Go backend, live maps & Chapa payments
 links:

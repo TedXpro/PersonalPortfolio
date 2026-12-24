@@ -12,10 +12,12 @@ const projects = defineCollection({
     order: z.number(),
     when: z.string(),
     part: z.string(),
+    // Made with other people, so search engines are told I contributed rather than created it.
+    shared: z.boolean().default(false),
     built: z.array(z.string()),
     proof: z.string(),
     // The gold leaf picture for this project. Products with an image use that instead.
-    scene: z.enum(["surge", "search", "arena", "bubble", "pages", "shelf"]).optional(),
+    scene: z.enum(["surge", "search", "arena", "bubble", "pages", "shelf", "lock"]).optional(),
     links: z.array(z.object({ label: z.string(), url: z.url() })).min(1),
     image: z.object({ src: z.string(), alt: z.string() }).optional(),
     compare: z
@@ -29,6 +31,8 @@ const projects = defineCollection({
       .optional(),
     // The in-depth half of the page. Projects without it keep the short version.
     replay: z.boolean().default(false),
+    // Opens the page with the Qulf playground instead of the usual top.
+    playground: z.boolean().default(false),
     blueprint: z
       .object({
         title: z.string(),

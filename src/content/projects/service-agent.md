@@ -5,6 +5,7 @@ group: ai
 order: 4
 when: Autumn 2026
 part: The diagnosis, the new instructions and three of the tests
+shared: true
 built: [Python, GPT-4.1, Tool calling, Automated tests]
 scene: bubble
 proof: Test pass rate up from 89% to 96%

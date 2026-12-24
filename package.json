@@ -14,7 +14,10 @@
   "dependencies": {
     "@fontsource-variable/cinzel": "^5.3.1",
     "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/noto-sans-ethiopic": "^5.3.1",
+    "@fontsource-variable/noto-serif-ethiopic": "^5.3.1",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
-    "astro": "^6.4.8"
+    "astro": "^6.4.8",
+    "qulf": "github:TedXpro/Qulf#42fbc0b9904d4a1166565b940381e28f17b66fcd"
   }
 }

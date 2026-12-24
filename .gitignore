@@ -9,6 +9,9 @@ lerna-debug.log*
 
 node_modules
 
+# Python leftovers
+__pycache__/
+
 # Build output
 dist
 .astro

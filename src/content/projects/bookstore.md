@@ -4,7 +4,8 @@ summary: Stock, sales and pricing for shops that sell new, used and rare books s
 group: products
 order: 4
 when: December 2026
-part: Tech lead, in a group of five
+part: I was tech lead in a group of five, and wrote the import, undo and the guided mode.
+shared: true
 built: [Python, argparse, pytest, GitHub Actions]
 scene: shelf
 proof: 538 tests

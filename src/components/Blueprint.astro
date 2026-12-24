@@ -7,6 +7,8 @@ const at = Object.fromEntries(stages.map((s) => [s.id, s]));
 const line = ([from, to]) => {
   const a = at[from], b = at[to], x = (s) => (s.col - 0.5) * 100, y = (s) => (s.row - 0.5) * 100;
   if (a.col === b.col) return `M${x(a)} ${y(a) + Math.sign(b.row - a.row) * 31}V${y(b) - Math.sign(b.row - a.row) * 31}`;
+  // Back to the left, on a lower row: down between the rows, across, and into the top of the box.
+  if (b.col < a.col) return `M${x(a)} ${y(a) + 31}V${(y(a) + y(b)) / 2}H${x(b)}V${y(b) - 31}`;
   const start = x(a) + 40, end = x(b) - 40;
   return `M${start} ${y(a)}H${end - 10}V${y(b)}H${end}`;
 };

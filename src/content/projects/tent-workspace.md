@@ -4,11 +4,12 @@ summary: Delivery planning and live driver progress for distributors with 5 to 3
 group: products
 order: 2
 when: August 2025 to August 2026
-part: Led the backend
+part: I led the backend, as a software engineer at Tent Softlab.
+shared: true
 built: [.NET, Razor Pages, SQL Server, Stripe]
 proof: Live product, backend lead
 links:
-  - { label: Visit Tent Workspace, url: "https://www.tent-workspace.com/en" }
+  - { label: Visit Tent Workspace, url: "https://www.tent-workspace.com/" }
 image:
   src: /img/plinth-tent.webp
   alt: The Tent Workspace home page in a gold frame, standing on a marble plinth in window light
@@ -17,6 +18,10 @@ image:
 ## The problem
 
 Companies that deliver to the same customers every week often plan their routes in a spreadsheet that stopped matching the orders long ago. The office can't see where the drivers are, and working hours are sorted out at the end of the month.
+
+## What it does
+
+A planner builds the day's routes from the company's own customer list, and the system works out the best order of stops from real road times. Drivers follow the route on their phone. The office sees which stops are done, skipped or still to come, and approves working hours in the same place.
 
 ## What I built
 

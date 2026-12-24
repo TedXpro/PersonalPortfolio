@@ -87,6 +87,21 @@ function along(path, count, closed = false) {
 }
 
 const scenes = {
+  // A padlock with a dark keyhole.
+  lock(w, h) {
+    const s = Math.min(w * 0.86, h * 0.9), u = s / 16.5, cx = w / 2, top = h / 2 - s * 0.06, points = [];
+    for (let r = 0; r < 10; r++)
+      for (let c = -6; c <= 6; c++) {
+        const hole = Math.hypot(c, r - 3.6) < 1.75 || (Math.abs(c) < 1 && r > 4 && r < 8);
+        if (!hole) points.push(flake(cx + c * u, top + r * u, u * 0.56));
+      }
+    for (const k of [-0.62, 0, 0.62]) {
+      const a = (4 + k) * u, up = 3.1 * u;
+      const arc = Array.from({ length: 24 }, (_, i) => [cx - a * Math.cos((i / 23) * Math.PI), top - up - a * Math.sin((i / 23) * Math.PI)]);
+      along([[cx - a, top - u * 0.9], ...arc, [cx + a, top - u * 0.9]], 58).forEach(([x, y]) => points.push(flake(x, y, u * 0.36, 0.12)));
+    }
+    return fill(points.slice(0, N));
+  },
   // One flake is 200 complaints, so the year is exactly 300 flakes.
   surge(w, h) {
     const total = weeks.reduce((sum, [, n]) => sum + n, 0);

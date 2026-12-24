@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { getEntry } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import Contact from "../components/Contact.astro";
 import Product from "../components/Product.astro";
 import Niche from "../components/Niche.astro";
@@ -9,6 +9,7 @@ import { role } from "../data/site.js";
 
 const pick = (ids) => Promise.all(ids.map((id) => getEntry("projects", id)));
 const more = await pick(["paper-assistant", "service-agent", "hawir"]);
+const count = (await getCollection("projects")).length;
 const stories = [
   ["surge", "Thirteen thousand complaints"],
   ["routing", "Sending each one to the right team"],
@@ -40,7 +41,7 @@ const stories = [
         </ul>
         <p class="hero-actions">
           <a class="button" href="#work">Selected work</a>
-          <a class="hero-link" href="/work/">All 9 projects</a>
+          <a class="hero-link" href="/work/">All {count} projects</a>
         </p>
       </div>
     </div>
@@ -153,7 +154,7 @@ const stories = [
         <div>
           <dt>IE University, Master in Computer Science and Business Technology</dt>
           <dd class="quiet">Madrid, expected July 2027</dd>
-          <dd>Fellowship and Academic Excellence Scholarship. Focus in AI &amp; Machine Learning, Cloud Computing, Data Architecture, and Cyber Security.</dd>
+          <dd>GPA 10.00/10.00, with a Fellowship and Academic Excellence Scholarship. Focus in AI &amp; Machine Learning, Cloud Computing, Data Architecture, and Cyber Security.</dd>
         </div>
         <div>
           <dt>Addis Ababa University, Bachelor of Science in Computer Science</dt>
@@ -163,6 +164,10 @@ const stories = [
         <div>
           <dt>Machine Learning Specialization</dt>
           <dd class="quiet">Stanford Online and DeepLearning.AI, 2026</dd>
+        </div>
+        <div>
+          <dt>Data Analytics</dt>
+          <dd class="quiet">Udacity, 2024</dd>
         </div>
         <div>
           <dt>Technical mentorship</dt>

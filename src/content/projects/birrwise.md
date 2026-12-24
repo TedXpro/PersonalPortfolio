@@ -4,7 +4,7 @@ summary: Personal finance for people who earn and spend in more than one currenc
 group: products
 order: 1
 when: January 2026 to now
-part: Founder and engineer
+part: I'm the founder and only engineer. I designed it, built it and keep it running.
 built: [Next.js, TypeScript, PostgreSQL, Supabase, Redis, Tailwind CSS]
 proof: My own product, live today
 links:
@@ -80,3 +80,7 @@ Most budgeting apps assume you live in one currency. If you're paid in dollars, 
 ## What I was careful about
 
 Money software has to be trusted. Balances can't simply be overwritten, and each person's records are kept apart by the database itself, not only by the app on top of it.
+
+## Where it stands
+
+BirrWise is live and has more than 20 active users.

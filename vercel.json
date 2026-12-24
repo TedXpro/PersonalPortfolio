@@ -20,7 +20,7 @@
       ]
     },
     {
-      "source": "/(sitemap.xml|robots.txt|site.webmanifest)",
+      "source": "/(sitemap.xml|robots.txt|llms.txt|llms-full.txt|site.webmanifest)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -1,0 +1,122 @@
+---
+// The top of the Qulf page: write a program, run it, and follow one line of it through the compiler.
+import first from "qulf/examples/en/students.qulf?raw";
+import { GROUPS, GUIDES } from "../scripts/qulf/commands.js";
+import { EXAMPLES, LABELS, PHASES } from "../scripts/qulf/labels.js";
+
+const { project } = Astro.props;
+const { title, summary } = project.data;
+const t = LABELS.en;
+// "ቁልፍ", drawn by tools/make_qulf_title.py, so no Amharic font is needed until someone chooses Amharic.
+const word = "M281 -248Q185 -248 127 -265Q69 -283 43 -318Q17 -352 17 -405Q17 -455 44 -490Q70 -525 128 -543Q186 -561 281 -561H370Q466 -561 524 -544Q582 -527 608 -493Q634 -458 634 -405Q634 -355 607 -320Q581 -284 523 -266Q465 -248 370 -248ZM287 -302H363Q449 -302 480 -329Q511 -356 511 -407Q511 -437 500 -459Q489 -481 457 -494Q426 -507 363 -507H287Q202 -507 171 -480Q140 -453 140 -402Q140 -372 152 -350Q164 -327 196 -314Q228 -302 287 -302ZM290 6Q277 -7 269 -26Q261 -44 261 -72V-604Q261 -633 249 -648Q237 -663 215 -663V-708L359 -719Q373 -711 380 -691Q388 -671 388 -648V-117Q388 -77 401 -64Q414 -50 437 -50V-5ZM577 -52Q534 -52 512 -74Q490 -96 484 -125H342V-180H484Q490 -208 512 -230Q534 -251 577 -251Q595 -251 610 -247Q626 -243 633 -238Q617 -222 609 -201Q601 -180 601 -151Q601 -122 610 -101Q620 -80 633 -67Q626 -61 610 -57Q595 -52 577 -52ZM1226 5Q1213 -5 1201 -18Q1189 -32 1177 -55Q1165 -78 1152 -114L1017 -477Q951 -433 910 -373Q870 -313 856 -238H928Q996 -238 1030 -213Q1064 -188 1064 -134Q1064 -78 1026 -39Q988 0 916 0H804Q782 -7 763 -23Q744 -39 732 -70Q720 -101 720 -151Q720 -237 751 -313Q782 -389 840 -452Q898 -514 981 -559L921 -714H1054L1272 -144Q1292 -95 1312 -73Q1333 -52 1367 -52V-6ZM896 -44Q925 -44 937 -66Q950 -88 950 -129Q950 -163 934 -177Q919 -192 893 -192H847Q846 -181 845 -170Q845 -159 845 -146Q845 -115 850 -95Q854 -75 862 -65Q869 -54 878 -49Q887 -45 896 -44ZM1999 -80Q1956 -80 1932 -104Q1908 -129 1908 -164Q1908 -168 1908 -172Q1908 -175 1909 -181H1700Q1615 -181 1557 -203Q1499 -226 1468 -275Q1438 -324 1438 -403Q1438 -506 1475 -575Q1513 -644 1586 -679Q1659 -714 1763 -714H2029Q2026 -703 2024 -690Q2022 -677 2022 -661Q2022 -633 2029 -609Q2036 -584 2048 -568Q2039 -564 2027 -561Q2015 -558 1999 -558Q1956 -558 1932 -583Q1908 -609 1908 -644Q1908 -648 1908 -651Q1908 -655 1909 -661H1770Q1703 -661 1656 -634Q1609 -608 1585 -551Q1561 -495 1561 -404Q1561 -314 1605 -274Q1649 -234 1731 -234H2029Q2026 -223 2024 -210Q2022 -197 2022 -182Q2022 -154 2029 -130Q2036 -106 2048 -90Q2039 -86 2027 -83Q2015 -80 1999 -80ZM1741 6Q1728 -9 1723 -33Q1717 -56 1717 -92V-262Q1717 -329 1701 -370Q1685 -410 1649 -427Q1612 -445 1551 -446L1562 -494Q1651 -494 1714 -473Q1777 -453 1811 -401Q1845 -350 1845 -257V-122Q1845 -81 1859 -67Q1872 -52 1902 -52V-5Z";
+---
+
+<section class="play wall" data-play data-colors="light">
+  <script is:inline>
+    try { document.currentScript.parentElement.dataset.colors = localStorage.getItem("qulf-colors") === "dark" ? "dark" : "light"; } catch {}
+  </script>
+  <header class="play-top">
+    <div class="words">
+      <a class="link" href="/work/">All work</a>
+      <h1 style={`view-transition-name: p-${project.id}`}>{title} <svg viewBox="17 -719 2031 724" role="img" aria-label="ቁልፍ" lang="am"><defs><linearGradient id="qulf-gold" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#8a6424" /><stop offset="0.4" stop-color="#c5a059" /><stop offset="0.7" stop-color="#9a7431" /><stop offset="1" stop-color="#b98f43" /></linearGradient></defs><path d={word} fill="url(#qulf-gold)" /></svg></h1>
+      <p class="lead">{summary}</p>
+    </div>
+    <canvas class="leaf" data-leaf="lock" aria-hidden="true"></canvas>
+  </header>
+
+  <div class="ui" lang="en">
+    <noscript><p class="needs">The playground needs JavaScript. The program below is one of its examples, and <a class="link" href={GUIDES[0].url}>the language guide</a> has the rest.</p></noscript>
+    <div class="tools">
+      <label class="choose"><span data-t="example">{t.example}</span><select>{EXAMPLES.map((e) => <option value={e} data-t={e} selected={e === "students"}>{t[e]}</option>)}</select></label>
+      <div class="tongues" role="group" data-name="language" aria-label={t.language}>
+        <button type="button" data-tongue="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-tongue="am" lang="am" aria-pressed="false">አማርኛ</button>
+      </div>
+      <button type="button" class="button go">{t.run}</button>
+    </div>
+
+    <div class="tablet">
+      <div class="editor">
+        <div class="pane-bar">
+          <span class="file">students.qulf</span>
+          <span class="verdict" role="status"></span>
+          <button type="button" class="reset plain" data-t="reset" hidden>{t.reset}</button>
+          <button type="button" class="colors plain"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg><span>{t.dark}</span></button>
+        </div>
+        <div class="page">
+          <div class="lines">
+            <ol class="nums" aria-hidden="true"></ol>
+            <div class="typing">
+              <i class="band"></i>
+              <span class="ruler" aria-hidden="true"></span>
+              <pre aria-hidden="true"></pre>
+              <textarea data-name="program" aria-label={t.program} aria-describedby="qulf-keys" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" set:text={first.trimEnd()} />
+            </div>
+          </div>
+          <canvas class="map" aria-hidden="true"></canvas>
+        </div>
+        <div class="foot"><p class="keys" id="qulf-keys" data-t="keys">{t.keys}</p><button type="button" class="whole plain" hidden></button></div>
+      </div>
+
+      <div class="out">
+        <div class="pane-bar">
+          <div class="panes" role="tablist" data-name="output" aria-label={t.output}>
+            <button type="button" role="tab" id="qulf-tab-output" aria-controls="qulf-output" aria-selected="true" data-t="output">{t.output}</button>
+            <button type="button" role="tab" id="qulf-tab-commands" aria-controls="qulf-commands" aria-selected="false" tabindex="-1" data-t="commands">{t.commands}</button>
+          </div>
+          <span class="clock" aria-hidden="true"></span>
+        </div>
+        <div class="results" id="qulf-output" role="tabpanel" aria-labelledby="qulf-tab-output">
+          <div class="cards" aria-live="polite"></div>
+          <pre class="printout" role="log" tabindex="0" data-name="output" aria-label={t.output}></pre>
+          <form class="ask" hidden><input data-name="answer" aria-label={t.answer} autocomplete="off" autocapitalize="off" spellcheck="false" /><button type="submit" data-t="enter">{t.enter}</button></form>
+          <p class="remark" role="status">{t.ready}</p>
+          <button type="button" class="onward plain" hidden></button>
+        </div>
+        <div class="guide" id="qulf-commands" role="tabpanel" aria-labelledby="qulf-tab-commands" tabindex="0" hidden>
+          <p class="how" data-t="guide">{t.guide}</p>
+          {GROUPS.map((g) => (
+            <section aria-labelledby={`qulf-g-${g.id}`}>
+              <h3 id={`qulf-g-${g.id}`} data-group={g.id}>{g.en}</h3>
+              <ul>{g.commands.map((c) => (
+                <li><button type="button" data-command={c.id}><span class="does">{c.en}</span> <code>{c.show.en}</code> <b data-t="tryit">{t.tryit}</b></button></li>
+              ))}</ul>
+            </section>
+          ))}
+          <section aria-labelledby="qulf-g-more">
+            <h3 id="qulf-g-more" data-t="more">{t.more}</h3>
+            <ul class="reading">{GUIDES.map((g, i) => <li><a class="link" href={g.url} target="_blank" rel="noopener noreferrer" data-guide={i}>{g.en}</a></li>)}</ul>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="follow">
+      <button type="button" class="before" data-name="before" aria-label={t.before}><svg viewBox="0 0 12 8" width="14" height="10" aria-hidden="true"><path d="M1 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg></button>
+      <p><b class="at"></b> <code class="now"></code></p>
+      <button type="button" class="after" data-name="after" aria-label={t.after}><svg viewBox="0 0 12 8" width="14" height="10" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg></button>
+    </div>
+
+    <h2 class="hidden" data-t="phases">{t.phases}</h2>
+    <div class="pins">
+      <svg class="thread" aria-hidden="true"><path /><path /><path /><defs><linearGradient id="qulf-thread" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1300" y2="0"><stop offset="0" stop-color="#8f6a28" /><stop offset="0.2" stop-color="#c5a059" /><stop offset="0.38" stop-color="#f3dfa6" /><stop offset="0.55" stop-color="#c5a059" /><stop offset="0.72" stop-color="#8f6a28" /><stop offset="0.88" stop-color="#e6cb8a" /><stop offset="1" stop-color="#b98f43" /></linearGradient></defs></svg>
+      {PHASES.map((p, i) => (
+        <article class="pin" data-phase={p}>
+          <div class="cap">
+            <h3 id={`qulf-${p}`}><button type="button" class="open" aria-expanded="false"><i>{i + 1}</i> <span data-t={p}>{t[p]}</span></button></h3>
+            <p class="what" data-t={`what${p}`}>{t[`what${p}`]}</p>
+          </div>
+          <div class="view" tabindex="0" role="region" aria-labelledby={`qulf-${p}`}><div class="turn"></div></div>
+          <p class="why"></p>
+          <button type="button" class="count" hidden></button>
+          <button type="button" class="all">{t.all}</button>
+        </article>
+      ))}
+    </div>
+    <p class="hint" data-t="turn">{t.turn}</p>
+  </div>
+</section>
+
+<script>
+  import "../scripts/qulf/play.js";
+</script>

@@ -4,7 +4,7 @@ summary: Found out why an AI support agent kept giving up, rewrote its instructi
 group: ai
 order: 4
 when: Autumn 2026
-part: The diagnosis, the new instructions and three of the tests
+part: I found the faults, rewrote the instructions, and added three of the nine tests.
 shared: true
 built: [Python, GPT-4.1, Tool calling, Automated tests]
 scene: bubble
@@ -19,6 +19,22 @@ compare:
   rows:
     - { label: Original instructions, value: 89 }
     - { label: My instructions, value: 96, mine: true }
+tests:
+  note: Each conversation is checked for things a program can see, such as whether the agent searched, cited the right document or greeted the customer. Both versions ran three times, with the same result every time.
+  rows:
+    - { part: Everyday requests, on: "Seven conversations: roaming, bills, banned topics, asking for a person", against: "Original, 100%", result: "100%" }
+    - { part: Two questions at once, on: Cancelling a plan and upgrading a phone, against: "Original, 67%", result: "83%" }
+    - { part: A search that fails first, on: A late fee, against: "Original, 50%", result: "100%" }
+causes:
+  - title: Only single messages were tested
+    why: Each test sends one message, so nothing checks what the agent does later in a conversation.
+    fix: Replay whole conversations, and check that it greets once and uses a phone number given later.
+  - title: It would trust anyone with a phone number
+    why: The account lookup returns the details to whoever types the number.
+    fix: Ask for proof of identity first, and test that the agent refuses without it.
+  - title: It can't hand over to a person
+    why: The original told customers it was connecting them, but it was never given a way to do that.
+    fix: Give it a real handover, so the promise is true.
 ---
 
 ## The problem

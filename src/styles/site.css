@@ -322,7 +322,6 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
 .niche.wide { grid-column: span 2; }
 .niche.wide .bay { aspect-ratio: 8 / 4.35; border-radius: 50% 50% 0 0 / 34% 34% 0 0; background-size: 140%; }
 .niche.wide .bay canvas { left: 14%; width: 72%; top: 14%; height: 80%; }
-.niches.products { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px clamp(22px, 2.6vw, 44px); }
 .index .niches, .group .niches { margin-top: clamp(34px, 4vw, 60px); }
 
 /* On the Work page and More Work section, niches show each project. */
@@ -662,7 +661,7 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
 
   .bookshop, .next, .about, .record, .record .tools dl, .project-top, .project-body { grid-template-columns: minmax(0, 1fr); }
   .facts { position: static; }
-  .niches, .niches.products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 20px; }
+  .niches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 20px; }
   .niche h3 { font-size: 23px; }
   .niche .proof { font-size: 15px; line-height: 1.4; }
   .niche.wide .bay { aspect-ratio: 4 / 2.9; }

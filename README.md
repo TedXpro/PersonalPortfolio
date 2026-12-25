@@ -21,6 +21,7 @@ npm run build
 | Path | What it holds |
 | --- | --- |
 | `src/content/projects/` | One Markdown file per project. Add a file and it gets a page and a place on the Work page. |
+| `public/img/games/` | The games' recordings: a still, and the same name ending in `-moving` |
 | `src/data/site.js` | Name, title, email and profile links |
 | `src/pages/` | Home, Work, project template, 404, sitemap, and `llms.txt` for AI assistants |
 | `src/scripts/slab.js` | The live marble, carved lettering and the split |

@@ -292,7 +292,9 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
 .pick { position: absolute; left: 0; top: 0; width: 100px; height: 100px; background: var(--gold); transform-origin: 0 0; pointer-events: none; }
 .sliding .pick { transition: transform 240ms var(--quick); }
 .sorter { width: min(100%, 460px); }
+.sorter.four { width: min(100%, 500px); }
 .sorter .options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+.sorter.four .options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sorter label { position: relative; cursor: pointer; display: flex; }
 .sorter label + label { border-left: 1px solid rgb(197 160 89 / 0.28); }
 .sorter input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -301,6 +303,7 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
 .sorter input:checked + span { font-weight: 600; }
 .options:not(.picking) input:checked + span { background: var(--gold); }
 .sorter input:focus-visible + span { outline: 2px solid var(--bronze); outline-offset: -3px; }
+.four + .score { min-height: 3.2em; } /* The untrained pack has a shorter answer, and the page shouldn't move. */
 .score b { font: 600 1.75em/1 var(--story); color: var(--bronze-text); font-variant-numeric: lining-nums; }
 
 /* Arched niches: one picture per project, wherever projects are listed. */
@@ -492,6 +495,7 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
 .work-top .plaque { width: min(100%, 720px); padding: clamp(32px, 4.4vw, 64px); display: grid; gap: 20px; }
 .work-top h1 { font: 500 clamp(44px, 6vw, 96px)/1 var(--title); letter-spacing: 0.06em; text-transform: uppercase; }
 .group { padding: clamp(64px, 7.5vw, 120px) var(--edge) 0; }
+.group-note { max-width: 60ch; margin-top: 18px; }
 .group + .contact { margin-top: clamp(84px, 10vw, 160px); }
 .proof { color: var(--bronze-text); font-weight: 600; }
 .project-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px clamp(32px, 5vw, 88px); align-items: center; padding: calc(var(--bar) + clamp(44px, 6vw, 92px)) var(--edge) clamp(44px, 6vw, 92px); min-height: min(86svh, 820px); }
@@ -501,6 +505,18 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
 .project-top.photo { background: var(--shot) 70% 60% / cover; border-bottom: 1px solid var(--gold); }
 .project-top.photo::before { content: none; }
 .project-top.photo .words { max-width: 560px; padding: clamp(28px, 3.2vw, 48px); }
+/* Small text on the marble is darker, because gold and grey veins run behind it. */
+.wall .link, .wall .film button { color: #4f3b1c; }
+.wall .film .quiet { color: #42413d; }
+
+/* A game's page: its recording in a frame, with one button that stops it. */
+.project-top.game { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.film .frame { display: block; padding: clamp(6px, 0.9vw, 13px); background: rgb(248 247 244 / 0.92); border: 1px solid var(--gold); border-radius: 6px; }
+.film img { width: 100%; height: auto; border-radius: 2px; background: #0b0f14; }
+.film figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 22px; align-items: start; margin-top: 14px; font-size: 15px; line-height: 1.5; }
+.film button { min-width: 3.4em; min-height: 44px; margin: -10px 0; padding: 0 4px; border: 0; background: none; color: var(--bronze-text); font: 600 15px/1.5 "Plus Jakarta Sans Variable", system-ui, sans-serif; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.22em; cursor: pointer; }
+.deep .film { max-width: 1160px; margin-top: 26px; }
 .bars { padding: clamp(26px, 3vw, 46px); }
 .bars figcaption { font: 600 clamp(24px, 2vw, 32px)/1.15 var(--story); }
 .bars dl { display: grid; gap: 20px; margin: 26px 0 24px; }
@@ -514,7 +530,11 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
 .bars .quiet { font-size: 16px; line-height: 1.5; }
 
 .project-body { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px clamp(40px, 7vw, 120px); padding: clamp(64px, 8vw, 130px) var(--edge); align-items: start; }
-.facts { position: sticky; top: calc(var(--bar) + 40px); border-top: 1px solid var(--gold); }
+.side { display: grid; gap: clamp(36px, 4vw, 60px); }
+.side.sticky { position: sticky; top: calc(var(--bar) + 40px); }
+.side .bars { padding: clamp(24px, 2.2vw, 34px); }
+.side .bars dd { grid-template-columns: 4em minmax(0, 1fr); }
+.facts { border-top: 1px solid var(--gold); }
 .facts div { padding: 18px 0; border-bottom: 1px solid var(--line); }
 .facts dt { font: 500 16px/1.2 var(--title); letter-spacing: 0.05em; color: var(--bronze-text); margin-bottom: 8px; }
 .facts .button { margin-top: 28px; }
@@ -663,8 +683,8 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
   .contact .button, .copy-email { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; }
   .contact-foot { flex-direction: column; align-items: flex-start; gap: 14px; }
 
-  .bookshop, .next, .about, .record, .record .tools dl, .project-top, .project-body { grid-template-columns: minmax(0, 1fr); }
-  .facts { position: static; }
+  .bookshop, .next, .about, .record, .record .tools dl, .project-top, .project-top.game, .project-body { grid-template-columns: minmax(0, 1fr); }
+  .side.sticky { position: static; }
   .niches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 20px; }
   .niche h3 { font-size: 23px; }
   .niche .proof { font-size: 15px; line-height: 1.4; }
@@ -709,11 +729,14 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
 @media (max-width: 520px) {
   .reader .demo { grid-template-columns: minmax(0, 1fr); }
   .reader dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+  .sorter.four .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .four label:nth-of-type(3) { border-left: 0; }
+  .four label:nth-of-type(n + 3) { border-top: 1px solid rgb(197 160 89 / 0.28); }
 }
 
 @media (max-width: 380px) {
-  .sorter .options { grid-template-columns: minmax(0, 1fr); }
-  .sorter label + label { border-left: 0; border-top: 1px solid rgb(197 160 89 / 0.28); }
+  .sorter:not(.four) .options { grid-template-columns: minmax(0, 1fr); }
+  .sorter:not(.four) label + label { border-left: 0; border-top: 1px solid rgb(197 160 89 / 0.28); }
   .pillars { grid-template-columns: minmax(0, 1fr); }
 }
 

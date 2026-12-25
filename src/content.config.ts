@@ -8,7 +8,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    group: z.enum(["ai", "products"]),
+    group: z.enum(["ai", "products", "games"]),
     order: z.number(),
     when: z.string(),
     part: z.string(),
@@ -17,9 +17,13 @@ const projects = defineCollection({
     built: z.array(z.string()),
     proof: z.string(),
     // The gold leaf picture for this project. Products with an image use that instead.
-    scene: z.enum(["surge", "search", "arena", "bubble", "pages", "shelf", "lock"]).optional(),
+    scene: z.enum(["surge", "search", "arena", "bubble", "pages", "shelf", "lock", "pack", "board", "notebook", "routes"]).optional(),
     links: z.array(z.object({ label: z.string(), url: z.url() })).min(1),
     image: z.object({ src: z.string(), alt: z.string() }).optional(),
+    // Recordings in public/img/games: a still, and the same name ending in -moving. The first opens the page.
+    recordings: z
+      .array(z.object({ file: z.string(), width: z.number(), height: z.number(), alt: z.string(), caption: z.string(), title: z.string().optional(), note: z.string().optional() }))
+      .default([]),
     compare: z
       .object({
         title: z.string(),
@@ -27,6 +31,11 @@ const projects = defineCollection({
         max: z.number(),
         unit: z.string().default(""),
         rows: z.array(z.object({ label: z.string(), value: z.number(), mine: z.boolean().default(false) })),
+      })
+      // All numbers of a chart get the same decimals, so 14 next to 14.5 reads 14.0.
+      .transform((c) => {
+        const digits = Math.max(...c.rows.map((r) => String(r.value).split(".")[1]?.length ?? 0));
+        return { ...c, rows: c.rows.map((r) => ({ ...r, text: r.value.toFixed(digits) + c.unit })) };
       })
       .optional(),
     // The in-depth half of the page. Projects without it keep the short version.

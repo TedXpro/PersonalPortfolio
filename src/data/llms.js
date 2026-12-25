@@ -19,7 +19,7 @@ export async function llms(site, full) {
       `- In short: ${data.proof}`,
       ...data.links.map((l) => `- ${l.label}: ${l.url}`),
     ].join("\n"),
-    data.compare && [`${data.compare.title}. ${data.compare.note}`, ...data.compare.rows.map((r) => `- ${r.label}: ${r.value}${data.compare.unit}`)].join("\n"),
+    data.compare && [`${data.compare.title}. ${data.compare.note}`, ...data.compare.rows.map((r) => `- ${r.label}: ${r.text}`)].join("\n"),
     // The page's own headings move down, to sit under the project's title.
     body.trim().replace(/^## /gm, "#### "),
     data.playground && ["#### What you can write in it", "", ...GROUPS.flatMap((g) => g.commands.map((c) => `${c.en}. Try it at ${at(`/work/${id}/#${c.id}`)}\n\n\`\`\`python\n${c.code.en}\n\`\`\`\n`))].join("\n").trimEnd(),

@@ -200,6 +200,89 @@ const scenes = {
     rays.sort((a, b) => a[0] - b[0]);
     return fill(points.concat(rays.map((r) => r[1])).slice(0, N));
   },
+
+  // Three hunters close in on one runner, the big flake. The more often the pack wins, the longer their routes and the nearer they are.
+  pack(w, h, caught = N - 1) {
+    const s = Math.min(w * 0.9, h * 0.92), share = caught / (N - 1), cx = w / 2, cy = h / 2;
+    const u = s * 0.0215, points = [flake(cx, cy, s * 0.05)];
+    const head = [];
+    for (let row = 0; row < 10; row++)
+      for (let k = 0; k <= row; k++) if (row < 6 || Math.abs(k - row / 2) > (row - 5.4) * 0.62) head.push([row, (k - row / 2) * 1.04]);
+    // Where each hunter comes from, and how far its route bends.
+    const ways = [[-1.72, 0.95], [0.38, 0.8], [2.62, -0.85]], gap = s * (0.085 + (1 - share) * 0.1);
+    for (let i = 1; i < N; i++) {
+      const [a, bend] = ways[(i - 1) % 3], n = Math.floor((i - 1) / 3);
+      if (i > caught) {
+        const t = noise[i][0] * Math.PI * 2, d = s * (0.17 + 0.33 * Math.sqrt(noise[i][1]));
+        points.push(flake(cx + Math.cos(t) * d, cy + Math.sin(t) * d, u * 0.46, 0));
+      } else if (n < head.length) {
+        const out = gap + head[n][0] * u, side = head[n][1] * u;
+        points.push(flake(cx + Math.cos(a) * out - Math.sin(a) * side, cy + Math.sin(a) * out + Math.cos(a) * side, u * 0.64));
+      } else {
+        const k = (n - head.length) / (N / 3 - head.length), out = gap + (8.6 + k * 9.6) * u, turn = a + bend * k ** 1.5;
+        points.push(flake(cx + Math.cos(turn) * out, cy + Math.sin(turn) * out, u * (0.4 - k * 0.22)));
+      }
+    }
+    return points;
+  },
+
+  // A floor plan. Three dotted routes go around what the guard can see.
+  routes(w, h) {
+    const s = Math.min(w * 0.84, h * 0.84), l = w / 2 - s / 2, t = h / 2 - s / 2, points = [];
+    const at = (x, y, r, g) => points.push(flake(l + x * s, t + y * s, s * r, g));
+    along([[0, 0], [1, 0], [1, 1], [0, 1]], 72, true).forEach(([x, y]) => at(x, y, 0.0125, 0.1));
+    for (const [x, y, c, r] of [[0.2, 0.2, 3, 3], [0.2, 0.62, 3, 4], [0.52, 0.72, 4, 3], [0.74, 0.1, 3, 2]])
+      for (let i = 0; i < c * r; i++) at(x + (i % c) * 0.042, y + Math.floor(i / c) * 0.042, 0.021, 0.04);
+    // The guard and the cone it sees.
+    const guard = [0.86, 0.45];
+    at(...guard, 0.04, 0);
+    for (let ring = 1; ring < 8; ring++)
+      for (let k = 0; k < ring + 1; k++) {
+        const a = Math.PI + 0.08 + ((k - ring / 2) / ring) * 0.8, d = 0.05 + ring * 0.058;
+        at(guard[0] + Math.cos(a) * d, guard[1] + Math.sin(a) * d, 0.009, 0);
+      }
+    const goals = [[0.82, 0.29], [0.95, 0.45], [0.84, 0.63]];
+    const ways = [
+      [[0.08, 0.42], [0.12, 0.12], [0.42, 0.09], [0.62, 0.26], goals[0]],
+      [[0.08, 0.5], [0.37, 0.56], [0.46, 0.92], [0.9, 0.9], [0.95, 0.7], goals[1]],
+      [[0.08, 0.58], [0.38, 0.52], [0.48, 0.64], [0.7, 0.66], goals[2]],
+    ];
+    ways.forEach((way) => {
+      at(...way[0], 0.034, 1);
+      along(way, 34).slice(2).forEach(([x, y], i, all) => at(x, y, i === all.length - 1 ? 0.02 : 0.0115, 1));
+    });
+    return fill(points.slice(0, N));
+  },
+
+  // Five by five squares, the walls in gold, and two pawns.
+  board(w, h) {
+    const s = Math.min(w * 0.82, h * 0.86), c = s / 5, l = w / 2 - s / 2, t = h / 2 - s / 2, points = [];
+    const pawns = [[2, 1, 1], [1, 3, 0]];
+    for (let i = 0; i < 25; i++) {
+      const x = i % 5, y = Math.floor(i / 5), pawn = pawns.find((p) => p[0] === x && p[1] === y);
+      if (pawn) points.push(flake(l + (x + 0.5) * c, t + (y + 0.5) * c, c * 0.32, pawn[2]));
+      else for (let k = 0; k < 9; k++) points.push(flake(l + (x + 0.5 + ((k % 3) - 1) * 0.235) * c, t + (y + 0.5 + (Math.floor(k / 3) - 1) * 0.235) * c, c * 0.092, 0.04));
+    }
+    // Each wall closes two squares: where it starts, and which way it runs.
+    for (const [x, y, flat] of [[1, 1, 1], [1, 1, 0], [3, 2, 1], [4, 2, 0], [2, 4, 1]])
+      for (let k = 0; k < 14; k++) {
+        const d = 0.1 + (k / 13) * 1.8;
+        points.push(flake(l + (x + (flat ? d : 0)) * c, t + (y + (flat ? 0 : d)) * c, c * 0.088, 1));
+      }
+    return fill(points.slice(0, N));
+  },
+
+  // A notebook page: four people, four hours, sixteen statements. One of them is a lie.
+  notebook(w, h) {
+    const s = Math.min(w * 0.82, h * 0.86), c = s / 4, l = w / 2 - s / 2, t = h / 2 - s / 2, points = [];
+    for (let i = 0; i < 16; i++) points.push(flake(l + ((i % 4) + 0.5) * c, t + (Math.floor(i / 4) + 0.5) * c, c * 0.25, i === 6 ? 0 : 1));
+    for (let line = 0; line < 5; line++)
+      for (let k = 0; k < 28; k++) {
+        const d = (k / 27) * s;
+        points.push(flake(l + d, t + line * c, s * 0.0085, 0.3), flake(l + line * c, t + d, s * 0.0085, 0.3));
+      }
+    return fill(points);
+  },
 };
 
 let art;

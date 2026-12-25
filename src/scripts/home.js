@@ -85,14 +85,22 @@ opening().catch((error) => {
 /* Stories */
 const stories = $(".stories"), leafCanvas = $(".stories canvas"), caption = $(".stories figcaption");
 const leaf = createLeaf(leafCanvas);
-const chosen = () => Number($(".sorter input:checked").value);
-const slideSorter = pick($(".sorter .options"), () => $(".sorter input:checked").parentElement);
-$(".sorter").addEventListener("change", () => {
-  slideSorter();
-  $(".score b").textContent = chosen();
-  leaf.show("routing", chosen());
+
+// Two stories let the visitor choose, and the gold follows. The runner is one flake, so 299 stand for the 1,000 arenas.
+const gold = { routing: (n) => n, pack: (n) => Math.round(n * 0.299) };
+const choices = {};
+$$(".sorter").forEach((box) => {
+  const story = box.closest("article"), { scene } = story.dataset, chosen = () => $("input:checked", box);
+  const slide = pick($(".options", box), () => chosen().parentElement);
+  choices[scene] = () => gold[scene](Number(chosen().value));
+  const say = () => {
+    $(".score b", story).textContent = Number(chosen().value).toLocaleString("en");
+    const more = $(".score span", story);
+    if (more) more.textContent = chosen().dataset.more ?? "";
+  };
+  box.addEventListener("change", () => { slide(); say(); leaf.show(scene, choices[scene]()); });
+  say();
 });
-$(".score b").textContent = chosen();
 
 let seen;
 function watchStories() {
@@ -102,7 +110,7 @@ function watchStories() {
     if (!isIntersecting) return;
     caption.textContent = target.dataset.caption;
     leafCanvas.setAttribute("aria-label", target.dataset.alt);
-    leaf.show(target.dataset.scene, chosen());
+    leaf.show(target.dataset.scene, choices[target.dataset.scene]?.());
   }), { rootMargin: small.matches ? "-54% 0px -46% 0px" : "-50% 0px -50% 0px" });
   $$("[data-scene]").forEach((s) => seen.observe(s));
 }

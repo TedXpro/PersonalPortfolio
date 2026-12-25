@@ -77,14 +77,14 @@ const word = "M281 -248Q185 -248 127 -265Q69 -283 43 -318Q17 -352 17 -405Q17 -45
           <p class="how" data-t="guide">{t.guide}</p>
           {GROUPS.map((g) => (
             <section aria-labelledby={`qulf-g-${g.id}`}>
-              <h3 id={`qulf-g-${g.id}`} data-group={g.id}>{g.en}</h3>
+              <h2 id={`qulf-g-${g.id}`} data-group={g.id}>{g.en}</h2>
               <ul>{g.commands.map((c) => (
                 <li><button type="button" data-command={c.id}><span class="does">{c.en}</span> <code>{c.show.en}</code> <b data-t="tryit">{t.tryit}</b></button></li>
               ))}</ul>
             </section>
           ))}
           <section aria-labelledby="qulf-g-more">
-            <h3 id="qulf-g-more" data-t="more">{t.more}</h3>
+            <h2 id="qulf-g-more" data-t="more">{t.more}</h2>
             <ul class="reading">{GUIDES.map((g, i) => <li><a class="link" href={g.url} target="_blank" rel="noopener noreferrer" data-guide={i}>{g.en}</a></li>)}</ul>
           </section>
         </div>

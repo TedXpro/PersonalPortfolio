@@ -9,6 +9,7 @@ built: [Python, Transformers, Qwen3 1.7B]
 scene: notebook
 proof: Kept the secret in all 80 attempts to get it out
 links:
+  - { label: See how it works, url: "https://tedxpro.github.io/AI-Game-Studio/inn.html" }
   - { label: Read the code, url: "https://github.com/TedXpro/AI-Game-Studio/tree/main/05_llm_mystery_inn" }
 recordings:
   - file: inn

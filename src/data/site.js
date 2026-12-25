@@ -10,5 +10,5 @@ export const profiles = [
 export const groups = [
   { id: "ai", title: "AI and data" },
   { id: "products", title: "Products and tools" },
-  { id: "games", title: "Games that think", note: "Five games, each with a different kind of AI. Three of them you can play in your browser." },
+  { id: "games", title: "Games that think", note: "Five games, each with a different kind of AI. You can play three of them in your browser and watch a fourth." },
 ];

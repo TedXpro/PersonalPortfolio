@@ -1,13 +1,13 @@
 ---
 title: Hawir
-summary: An Expedia-style bus travel platform connecting travellers with intercity and cross-border bus agencies in Ethiopia — with live Google Maps fleet tracking, Chapa payments, and agency revenue dashboards.
+summary: Travellers in Ethiopia book a bus seat, pay for it and follow the bus on a map. Travel agencies run their trips and see their revenue in one place.
 group: products
 order: 3
 when: November 2024 to September 2025
 part: I was one of two backend engineers in a team of four.
 shared: true
 built: [Go, Gin, MongoDB, React, Google Maps API, Chapa Payments, JWT]
-proof: Go backend, live maps & Chapa payments
+proof: Go backend, live maps and Chapa payments
 links:
   - { label: See the code, url: "https://github.com/yigebis/Hawir" }
 image:
@@ -72,19 +72,19 @@ causes:
 
 ## The idea
 
-Hawir is like Expedia for bus travel in Ethiopia. Instead of visiting a station in person to hunt for tickets, travellers can discover and compare bus trips across agencies travelling between cities and even across borders — then book, pay, and follow their ride live from one place.
+You shouldn't have to go to the station to get a bus ticket. Hawir brings bus agencies together in one place. Travellers compare trips between cities and across borders, book a seat, pay for it and follow the bus on a map.
 
 ## What we built
 
-- **Traveller booking & Chapa payments:** Search intercity and cross-border departures across partner agencies, pick and hold a seat, pay securely with **Chapa payment integration**, manage changes or cancellations, leave reviews, and receive trip reminders.
-- **Live fleet tracking on Google Maps:** Integrated live GPS device tracking with **Google Maps**, streaming real-time bus positions onto the map so both passengers and operators can see where each bus is along its route.
-- **Travel agency dashboard:** Gives agencies one place to publish trips, monitor active buses live, track their **revenue streams**, ticket sales, and operational reports.
+- **Booking.** Travellers search the agencies' trips, hold a seat and pay through Chapa. They can change or cancel a booking, leave a review and get a reminder before they leave.
+- **Live map.** Each bus sends its position while it drives. Travellers and agencies see it move on Google Maps.
+- **Agency dashboard.** Agencies publish their trips, follow their buses, and see their ticket sales and revenue.
 
 ## My part in the backend
 
-Two of us built the Go backend using Gin and MongoDB, split into clean layers so booking, payment, and trip rules stay independent of the database and HTTP handlers. My work covered:
+Two of us wrote the backend in Go, with Gin and MongoDB. The code is split into layers, so the rules for booking and payment don't depend on the database or the web framework. My part covered:
 
-- **Booking & payments:** seat selection, holds, Chapa payment flows, changes, and cancellations.
-- **Trips & fleet operations:** creating and editing agency departures, alongside live bus status and location updates.
-- **Accounts:** sign-in by phone or email, role-based access, and profile management.
-- **Analytics & communication:** reviews, agency revenue/trip reports, and pre-departure reminders.
+- **Booking and payments:** choosing and holding a seat, paying through Chapa, changing and cancelling.
+- **Trips:** creating and editing departures, and the status and position of each bus.
+- **Accounts:** sign-in by phone or email, what each kind of user may do, and profile changes.
+- **Reviews, reports and reminders:** including the agencies' revenue reports and a message before each trip.

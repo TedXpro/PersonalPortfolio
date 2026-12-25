@@ -15,8 +15,8 @@ recordings:
   - file: drone
     width: 680
     height: 364
-    alt: A small blue drone sends out rays in every direction, steers around red mines and picks up glowing gold.
-    caption: The trained drone at work. The panel on the right shows how it rates its six moves.
+    alt: A small blue drone sends out rays in every direction. It steers around the mines, shown as red dots, and picks up the gold, shown as turquoise dots.
+    caption: The trained drone at work. Red dots are mines, turquoise dots are the gold. The panel on the right shows how it rates its six moves.
 compare:
   title: Gold collected per run
   note: The average over 500 rooms that none of them had seen before. The last two are too close to call.
@@ -84,7 +84,7 @@ causes:
     why: A piece of gold earns 12 points and a crash costs 35, so three pieces more than pay for a crash.
     fix: Make a crash cost more, and see how much gold that caution gives up.
   - title: Its strength still jumps around
-    why: Late in training, the score still changes a lot from one test to the next. The champion is the best of 24 saved versions.
+    why: Late in training, the score still changes a lot from one test to the next. The champion is the best of 24 versions tested during training.
     fix: Train several drones from zero and report how much their results differ.
 ---
 

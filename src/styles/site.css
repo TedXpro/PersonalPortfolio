@@ -492,6 +492,7 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
 .work-top .plaque { width: min(100%, 720px); padding: clamp(32px, 4.4vw, 64px); display: grid; gap: 20px; }
 .work-top h1 { font: 500 clamp(44px, 6vw, 96px)/1 var(--title); letter-spacing: 0.06em; text-transform: uppercase; }
 .group { padding: clamp(64px, 7.5vw, 120px) var(--edge) 0; }
+.group-note { max-width: 60ch; margin-top: 18px; }
 .group + .contact { margin-top: clamp(84px, 10vw, 160px); }
 .proof { color: var(--bronze-text); font-weight: 600; }
 .project-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px clamp(32px, 5vw, 88px); align-items: center; padding: calc(var(--bar) + clamp(44px, 6vw, 92px)) var(--edge) clamp(44px, 6vw, 92px); min-height: min(86svh, 820px); }

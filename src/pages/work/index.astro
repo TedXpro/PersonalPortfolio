@@ -17,6 +17,9 @@ const data = [
     mainEntity: { "@type": "ItemList", itemListElement: shown.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.data.title, url: at(`/work/${p.id}/`) })) },
   },
 ];
+// Rows hold three cards and a wide one counts as two. The first is wide, unless the playground is in the group,
+// and a group of four gets a second wide one at the end, so no row has a gap.
+const wide = (p, i, list) => p.data.playground || (i === 0 && !list.some((o) => o.data.playground)) || (list.length === 4 && i === 3);
 ---
 
 <Base title="Work" current="work" data={data} description="Projects by Yohannes Woldeyes: applied AI, live products and tools, each with what was built, how well it works and where it falls short.">
@@ -30,8 +33,9 @@ const data = [
   {groups.map((g) => (
     <section class="group" aria-labelledby={`group-${g.id}`}>
       <h2 class="card-title" id={`group-${g.id}`}>{g.title}</h2>
+      {g.note && <p class="lead group-note">{g.note}</p>}
       <ul class="niches">
-        {projects.filter((p) => p.data.group === g.id).map((p, i) => <Niche project={p} wide={p.data.playground || (g.id === "ai" && i === 0)} />)}
+        {projects.filter((p) => p.data.group === g.id).map((p, i, list) => <Niche project={p} wide={wide(p, i, list)} />)}
       </ul>
     </section>
   ))}

@@ -505,6 +505,10 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
 .project-top.photo { background: var(--shot) 70% 60% / cover; border-bottom: 1px solid var(--gold); }
 .project-top.photo::before { content: none; }
 .project-top.photo .words { max-width: 560px; padding: clamp(28px, 3.2vw, 48px); }
+/* Small text on the marble is darker, because gold and grey veins run behind it. */
+.wall .link, .wall .film button { color: #4f3b1c; }
+.wall .film .quiet { color: #42413d; }
+
 /* A game's page: its recording in a frame, with one button that stops it. */
 .project-top.game { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }

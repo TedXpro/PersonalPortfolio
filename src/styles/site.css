@@ -292,7 +292,9 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
 .pick { position: absolute; left: 0; top: 0; width: 100px; height: 100px; background: var(--gold); transform-origin: 0 0; pointer-events: none; }
 .sliding .pick { transition: transform 240ms var(--quick); }
 .sorter { width: min(100%, 460px); }
+.sorter.four { width: min(100%, 500px); }
 .sorter .options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+.sorter.four .options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sorter label { position: relative; cursor: pointer; display: flex; }
 .sorter label + label { border-left: 1px solid rgb(197 160 89 / 0.28); }
 .sorter input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -301,6 +303,7 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
 .sorter input:checked + span { font-weight: 600; }
 .options:not(.picking) input:checked + span { background: var(--gold); }
 .sorter input:focus-visible + span { outline: 2px solid var(--bronze); outline-offset: -3px; }
+.four + .score { min-height: 3.2em; } /* The untrained pack has a shorter answer, and the page shouldn't move. */
 .score b { font: 600 1.75em/1 var(--story); color: var(--bronze-text); font-variant-numeric: lining-nums; }
 
 /* Arched niches: one picture per project, wherever projects are listed. */
@@ -722,11 +725,14 @@ html:not(.gl) .hero .marble { visibility: hidden; } /* Plain stone shows until t
 @media (max-width: 520px) {
   .reader .demo { grid-template-columns: minmax(0, 1fr); }
   .reader dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+  .sorter.four .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .four label:nth-of-type(3) { border-left: 0; }
+  .four label:nth-of-type(n + 3) { border-top: 1px solid rgb(197 160 89 / 0.28); }
 }
 
 @media (max-width: 380px) {
-  .sorter .options { grid-template-columns: minmax(0, 1fr); }
-  .sorter label + label { border-left: 0; border-top: 1px solid rgb(197 160 89 / 0.28); }
+  .sorter:not(.four) .options { grid-template-columns: minmax(0, 1fr); }
+  .sorter:not(.four) label + label { border-left: 0; border-top: 1px solid rgb(197 160 89 / 0.28); }
   .pillars { grid-template-columns: minmax(0, 1fr); }
 }
 

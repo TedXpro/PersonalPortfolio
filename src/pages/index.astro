@@ -14,7 +14,7 @@ const stories = [
   ["surge", "Thirteen thousand complaints"],
   ["routing", "Sending each one to the right team"],
   ["search", "Finding the right tender"],
-  ["arena", "A drone that teaches itself"],
+  ["pack", "Three hunters that work as a pack"],
 ];
 ---
 
@@ -87,11 +87,21 @@ const stories = [
         <p><a class="link" href="/work/tender-search/">How it works</a></p>
       </article>
 
-      <article id="story-arena" data-scene="arena" data-caption="The drone, the mines it avoids and the gold it collects" data-alt="A drone in a square room, sensing walls and mines along thirty-two rays of gold dots.">
-        <h2 class="story-title" style="view-transition-name: p-survival-drone">A drone that teaches itself to survive</h2>
-        <p class="lead">It starts out knowing nothing, senses the room along 32 rays, and learns to avoid mines while collecting gold.</p>
-        <p>Over 100 rooms it had never seen, it collected 10.6 pieces a run and never hit a wall. A bot I wrote by hand collected 7.9.</p>
-        <p><a class="link" href="/work/survival-drone/">How it learned</a></p>
+      <article id="story-pack" data-scene="pack" data-caption="The big flake is the runner. The gold around it shows how often it was caught" data-alt="Three arrowheads of gold flakes, each with the route it took, close in on one big flake in the middle. Dull flakes, for the runs that got away, lie scattered around.">
+        <h2 class="story-title" style="view-transition-name: p-pack-hunters">Three hunters that learned to work as a pack</h2>
+        <p class="lead">The runner is faster than any of them, so they have to cut it off together. Pick a pack, and see how often it catches the runner.</p>
+        <fieldset class="sorter four">
+          <legend>Who hunts?</legend>
+          <div class="options">
+            <label><input type="radio" name="pack" value="1" /><span>Untrained</span></label>
+            <label><input type="radio" name="pack" value="357" data-more=", after 26.9 seconds on average" /><span>Novice</span></label>
+            <label><input type="radio" name="pack" value="937" data-more=", after 19.8 seconds on average" /><span>Skilled</span></label>
+            <label><input type="radio" name="pack" value="1000" data-more=", after 6.9 seconds on average" checked /><span>Champion</span></label>
+          </div>
+        </fieldset>
+        <p class="score lead" role="status"><b>1,000</b> of 1,000 arenas ended in a catch<span>, after 6.9 seconds on average</span></p>
+        <p class="quiet">Hand-written flanking rules catch it 99.4% of the time, but need twice as long.</p>
+        <p class="go"><a class="link" href="/work/pack-hunters/">How they learned</a> <a class="link" href="https://tedxpro.github.io/AI-Game-Studio/hunt.html" target="_blank" rel="noopener noreferrer">Play it in the browser</a></p>
       </article>
     </div>
   </section>

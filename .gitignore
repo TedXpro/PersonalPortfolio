@@ -19,6 +19,7 @@ dist
 # Kept on this computer only
 .claude/
 prototypes/
+/resume/
 
 # Editor directories and files
 .vscode/*

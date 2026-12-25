@@ -5,7 +5,7 @@ import Contact from "../components/Contact.astro";
 import Product from "../components/Product.astro";
 import Niche from "../components/Niche.astro";
 import Replay from "../components/Replay.astro";
-import { role } from "../data/site.js";
+import { leetcode, role } from "../data/site.js";
 
 const pick = (ids) => Promise.all(ids.map((id) => getEntry("projects", id)));
 const more = await pick(["paper-assistant", "service-agent", "hawir"]);
@@ -36,7 +36,7 @@ const stories = [
         <ul class="pillars" aria-label="Highlights">
           <li><b>1+ yr</b><span>Production .NET, Go, Stripe &amp; AI systems at Tent Softlab</span></li>
           <li><b>Top 5%</b><span>BSc CS at Addis Ababa University (3.85, Very Great Distinction) · Now MSc at IE Madrid</span></li>
-          <li><b>690+</b><span>LeetCode solved (75 Hard, 365-day streak) · 20+ peers mentored</span></li>
+          <li><b>690+</b><span><a href={leetcode} target="_blank" rel="noopener noreferrer">LeetCode</a> solved (75 Hard, 365-day streak) · 20+ peers mentored</span></li>
           <li><b>Live</b><span>Founder &amp; sole engineer of BirrWise multi-currency fintech</span></li>
         </ul>
         <p class="hero-actions">
@@ -185,7 +185,7 @@ const stories = [
         </div>
         <div class="cp">
           <dt>Competitive programming</dt>
-          <dd>Solved 690+ LeetCode problems (390+ Medium, 75 Hard) with a 365-day streak.</dd>
+          <dd>Solved 690+ <a class="link" href={leetcode} target="_blank" rel="noopener noreferrer">LeetCode</a> problems (390+ Medium, 75 Hard) with a 365-day streak.</dd>
         </div>
       </dl>
     </div>

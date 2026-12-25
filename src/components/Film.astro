@@ -1,0 +1,34 @@
+---
+// A recording in a frame. The still shows first and stays for anyone who prefers less motion.
+const { file, width, height, alt, caption, eager = false } = Astro.props;
+---
+
+<figure class="film">
+  <span class="frame"><img src={`/img/games/${file}.webp`} data-moving={`/img/games/${file}-moving.webp`} width={width} height={height} alt={alt} loading={eager ? undefined : "lazy"} /></span>
+  <figcaption><span class="quiet">{caption}</span><button type="button" hidden>Play</button></figcaption>
+</figure>
+
+<script>
+  import { still } from "../scripts/light.js";
+
+  document.querySelectorAll<HTMLElement>(".film").forEach((film) => {
+    const img = film.querySelector("img")!, button = film.querySelector("button")!, quiet = img.src;
+    let on = false;
+    const play = (yes: boolean) => {
+      on = yes;
+      img.src = yes ? img.dataset.moving! : quiet;
+      button.textContent = yes ? "Pause" : "Play";
+      button.setAttribute("aria-label", `${button.textContent} the recording`);
+    };
+    play(false);
+    button.hidden = false;
+    button.addEventListener("click", () => play(!on));
+    if (still.matches) return;
+    // It starts once, when it is first seen. After that, only the button decides.
+    new IntersectionObserver(([e], watch) => {
+      if (!e.isIntersecting) return;
+      watch.disconnect();
+      if (!on) play(true);
+    }, { threshold: 0.4 }).observe(img);
+  });
+</script>

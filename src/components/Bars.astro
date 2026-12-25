@@ -1,5 +1,5 @@
 ---
-const { title, note, max, unit, rows } = Astro.props;
+const { title, note, max, rows } = Astro.props;
 ---
 
 <figure class="bars">
@@ -9,7 +9,7 @@ const { title, note, max, unit, rows } = Astro.props;
       <div class:list={{ mine: r.mine }}>
         <dt>{r.label}</dt>
         <dd>
-          <b>{r.value}{unit}</b>
+          <b>{r.text}</b>
           <i style={`--v:${r.value / max}; --i:${i}`} aria-hidden="true"></i>
         </dd>
       </div>

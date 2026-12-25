@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Bars from "../../components/Bars.astro";
 import Blueprint from "../../components/Blueprint.astro";
+import Film from "../../components/Film.astro";
 import Replay from "../../components/Replay.astro";
 import Playground from "../../components/Playground.astro";
 import playgroundStyles from "../../styles/playground.css?url";
@@ -18,8 +19,10 @@ export async function getStaticPaths() {
 }
 
 const { project, next } = Astro.props;
-const { title, summary, when, part, shared, built, links, image, compare, replay, playground, blueprint, tests, causes } = project.data;
+const { title, summary, when, part, shared, built, links, image, recordings, compare, replay, playground, blueprint, tests, causes } = project.data;
 const [main, ...others] = links;
+// A game opens with its recording and its links, and its numbers move down beside the text.
+const [film, ...films] = recordings;
 const { Content } = await render(project);
 
 // The same facts as on the page, for search engines and AI.
@@ -47,25 +50,35 @@ const data = [
 <Base title={title} current="work" description={summary} data={data}>
   {playground && <link slot="head" rel="stylesheet" href={playgroundStyles} />}
   <article>
-    {playground ? <Playground project={project} /> : <header class:list={["project-top", image ? "photo" : "wall"]} style={image && `--shot: url(${image.src})`}>
+    {playground ? <Playground project={project} /> : <header class:list={["project-top", image ? "photo" : "wall", { game: film }]} style={image && `--shot: url(${image.src})`}>
       <div class:list={["words", { plaque: image }]}>
         <a class="link" href="/work/">All work</a>
         <h1 style={`view-transition-name: p-${project.id}`}>{title}</h1>
         <p class="lead">{summary}</p>
+        {film && (
+          <p class="go">
+            <a class="button" href={main.url} target="_blank" rel="noopener noreferrer">{main.label}</a>
+            {others.map((l) => <a class="link" href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
+          </p>
+        )}
       </div>
+      {film && <Film {...film} eager />}
       {image && <span class="shot" role="img" aria-label={image.alt}></span>}
-      {compare && <div class="plaque"><Bars {...compare} /></div>}
+      {compare && !film && <div class="plaque"><Bars {...compare} /></div>}
     </header>}
 
     <div class="project-body">
-      <div class="facts">
-        <dl>
-          <div><dt>My part</dt><dd>{part}</dd></div>
-          <div><dt>When</dt><dd>{when}</dd></div>
-          <div><dt>Built with</dt><dd>{built.join(", ")}</dd></div>
-        </dl>
-        <a class="button" href={main.url} target="_blank" rel="noopener noreferrer">{main.label}</a>
-        {others.length > 0 && <ul class="others">{others.map((l) => <li><a class="link" href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a></li>)}</ul>}
+      <div class:list={["side", { sticky: !film }]}>
+        {film && compare && <div class="plaque"><Bars {...compare} /></div>}
+        <div class="facts">
+          <dl>
+            <div><dt>My part</dt><dd>{part}</dd></div>
+            <div><dt>When</dt><dd>{when}</dd></div>
+            <div><dt>Built with</dt><dd>{built.join(", ")}</dd></div>
+          </dl>
+          {!film && <a class="button" href={main.url} target="_blank" rel="noopener noreferrer">{main.label}</a>}
+          {!film && others.length > 0 && <ul class="others">{others.map((l) => <li><a class="link" href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a></li>)}</ul>}
+        </div>
       </div>
       <div class="prose"><Content /></div>
     </div>
@@ -73,6 +86,7 @@ const data = [
     {(blueprint || tests || causes) && (
       <div class="deep">
         {replay && <div class="deep-replay"><h2>Watch it run</h2><Replay /></div>}
+        {films.map((f) => <section><h2>{f.title}</h2><p class="quiet">{f.note}</p><Film {...f} /></section>)}
         {blueprint && <Blueprint {...blueprint} />}
         {tests && (
           <section class="tests">

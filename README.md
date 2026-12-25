@@ -8,7 +8,7 @@ My portfolio: a marble and gold site that shows what I build and how often it's 
 
 ## Run it
 
-Needs Node 22.12 or newer.
+Needs Node 22.23.4 or newer.
 
 ```bash
 npm install
